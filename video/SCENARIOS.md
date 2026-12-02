@@ -36,7 +36,7 @@ modifie les histoires là-bas, pas ici.
 
 - Dossier des voix : `public/voix/le-couscous-de-setti/`
 - Personnages : Setti, Mokrane, Jeddi
-- Texte en haut de l'écran : « Quand tu dis à ta grand-mère kabyle que tu n'as pas faim… »
+- Idée de titre pour la publication : « Quand tu dis à ta grand-mère kabyle que tu n'as pas faim… »
 
 **la maison**
 
@@ -60,7 +60,7 @@ modifie les histoires là-bas, pas ici.
 
 - Dossier des voix : `public/voix/l-huile-d-olive/`
 - Personnages : Amayas, Yemma
-- Texte en haut de l'écran : « Les mamans kabyles et l'huile d'olive… »
+- Idée de titre pour la publication : « Les mamans kabyles et l'huile d'olive… »
 
 **la maison**
 
@@ -83,7 +83,7 @@ modifie les histoires là-bas, pas ici.
 
 - Dossier des voix : `public/voix/les-invites/`
 - Personnages : Yemma, Vava
-- Texte en haut de l'écran : « Quand des invités « passent juste dire bonjour »… »
+- Idée de titre pour la publication : « Quand des invités « passent juste dire bonjour »… »
 
 **Scène 1 — la maison**
 
@@ -111,7 +111,7 @@ modifie les histoires là-bas, pas ici.
 
 - Dossier des voix : `public/voix/l-emigre/`
 - Personnages : Mokrane, Dda Rabah, Tinhinan
-- Texte en haut de l'écran : « Quand l'émigré rentre au village pour l'été… »
+- Idée de titre pour la publication : « Quand l'émigré rentre au village pour l'été… »
 
 **le village**
 
@@ -134,7 +134,7 @@ modifie les histoires là-bas, pas ici.
 
 - Dossier des voix : `public/voix/les-olives/`
 - Personnages : Jeddi, Mokrane
-- Texte en haut de l'écran : « Le cousin de Paris à la cueillette des olives… »
+- Idée de titre pour la publication : « Le cousin de Paris à la cueillette des olives… »
 
 **Scène 1 — le village, la nuit**
 
@@ -161,7 +161,7 @@ modifie les histoires là-bas, pas ici.
 
 - Dossier des voix : `public/voix/le-mariage/`
 - Personnages : Yemma, Mokrane
-- Texte en haut de l'écran : « Quand tu as 30 ans et que tu n'es toujours pas marié… »
+- Idée de titre pour la publication : « Quand tu as 30 ans et que tu n'es toujours pas marié… »
 
 **la maison**
 
@@ -185,7 +185,7 @@ modifie les histoires là-bas, pas ici.
 
 - Dossier des voix : `public/voix/le-banc-de-tajmat/`
 - Personnages : Dda Rabah, Jeddi, Amayas
-- Texte en haut de l'écran : « Une réunion de village en Kabylie… »
+- Idée de titre pour la publication : « Une réunion de village en Kabylie… »
 
 **Scène 1 — tajmaɛt (la place du village)**
 

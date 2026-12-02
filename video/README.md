@@ -41,18 +41,11 @@ Il faut [Node.js](https://nodejs.org) 22.18 ou plus récent et `ffmpeg`
 3. **Regarde le résultat :** `npm run studio`. Les répliques pas encore enregistrées
    ont un bandeau rouge et des durées estimées.
 4. **Fais le MP4 :** `npm run rendu -- le-telephone-de-jeddi`. La vidéo est dans `out/`.
-   Ajoute `--sans-traduction` pour enlever la traduction française.
 
-## Les sous-titres
+## Pas de texte à l'écran
 
-Par défaut, les sous-titres montrent le texte français. Pour des sous-titres en
-kabyle, écris ce que tu as dit dans `kab` (dans le fichier de l'histoire, dans
-`src/episodes/`). Le kabyle s'affiche alors en gros, mot par mot, avec la
-traduction française en petit dessous. Les lettres ɛ, ɣ, ḍ, č, ṛ, ẓ… sont prises en charge.
-
-```ts
-{ qui: "jeddi", visage: "colere", kab: "Allô ! A Mokrane !…", fr: "Allô ! Mokrane ! Tu m'entends ?!" },
-```
+Les vidéos n'ont ni sous-titres ni texte : tout passe par ta voix en kabyle.
+Dans chaque histoire, `accroche` est juste une idée de titre pour la publication.
 
 ## Écrire une nouvelle histoire
 

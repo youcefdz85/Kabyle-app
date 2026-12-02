@@ -41,10 +41,8 @@ export type Personnage = {
 export type Replique = Etat & {
   /** Qui parle. */
   qui: string;
-  /** Ce que le personnage dit, en français (guide pour ta voix et traduction affichée). */
+  /** Ce que le personnage dit, en français : le sens de la réplique, pour ta voix en kabyle. */
   fr: string;
-  /** Le texte kabyle de ta voix, pour les sous-titres. Optionnel : à remplir après l'enregistrement. */
-  kab?: string;
   /** Réactions des autres pendant la réplique, ex. { setti: { visage: "colere" } }. */
   reactions?: Record<string, Etat>;
   /** Gros plan sur celui qui parle (bon pour la chute). */
@@ -72,7 +70,7 @@ export type Histoire = {
   titre: string;
   /** Petite phrase qui résume l'histoire (pour la description du short). */
   resume: string;
-  /** Texte en haut de l'écran pendant toute la vidéo (style « POV »). Optionnel. */
+  /** Idée de titre ou de description pour la publication (n'apparaît pas dans la vidéo). */
   accroche?: string;
   personnages: Record<string, Personnage>;
   scenes: Scene[];

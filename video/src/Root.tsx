@@ -15,7 +15,7 @@ export const Root: React.FC = () => (
         width={1080}
         height={1920}
         durationInFrames={300}
-        defaultProps={{ id: h.id, traduction: true, voix: null }}
+        defaultProps={{ id: h.id, voix: null }}
         calculateMetadata={calculateShortMetadata}
       />
     ))}

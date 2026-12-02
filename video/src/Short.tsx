@@ -1,6 +1,5 @@
 import React, { useMemo } from "react";
 import { AbsoluteFill, Audio, Easing, Sequence, getRemotionEnvironment, interpolate, staticFile, useCurrentFrame, type CalculateMetadataFunction } from "remotion";
-import { Captions, Hook } from "./Captions";
 import { Stickman, lookScale } from "./characters/Stickman";
 import { histoires } from "./episodes";
 import type { Histoire, Voix } from "./episodes/types";
@@ -10,8 +9,6 @@ import { beatAt, buildTimeline } from "./timing";
 
 export type ShortProps = {
   id: string;
-  /** Afficher la traduction française sous le kabyle. */
-  traduction: boolean;
   voix: Voix | null;
 };
 
@@ -33,7 +30,7 @@ export const calculateShortMetadata: CalculateMetadataFunction<ShortProps> = asy
   return { durationInFrames: buildTimeline(getHistoire(props.id), voix).total, props: { ...props, voix } };
 };
 
-export const Short: React.FC<ShortProps> = ({ id, traduction, voix }) => {
+export const Short: React.FC<ShortProps> = ({ id, voix }) => {
   loadFonts();
   const frame = useCurrentFrame();
   const h = getHistoire(id);
@@ -115,9 +112,6 @@ export const Short: React.FC<ShortProps> = ({ id, traduction, voix }) => {
           </Sequence>
         ) : null,
       )}
-
-      {h.accroche && <Hook text={h.accroche} />}
-      <Captions beat={beat} frame={frame} translate={traduction} />
 
       {showHelper && (
         <div style={{ position: "absolute", left: 30, top: 60, fontFamily: FONT, fontWeight: 800, fontSize: 34, color: "#fff", background: "rgba(200,16,46,0.9)", padding: "8px 18px", borderRadius: 12 }}>

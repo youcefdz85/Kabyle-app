@@ -1,7 +1,6 @@
 // Fait le MP4 d'une histoire dans out/.
 //
 //   npm run rendu -- le-telephone-de-jeddi
-//   npm run rendu -- le-telephone-de-jeddi --sans-traduction
 //
 // Prépare d'abord les voix (npm run voix) pour prendre en compte tes derniers enregistrements.
 
@@ -14,7 +13,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
 const id = args.find((a) => !a.startsWith("--"));
 if (!id) {
-  console.error("Utilisation : npm run rendu -- <histoire> [--sans-traduction]");
+  console.error("Utilisation : npm run rendu -- <histoire>");
   process.exit(1);
 }
 execFileSync("node", [join(root, "scripts", "voix.mjs"), id], { stdio: "inherit" });
@@ -27,5 +26,5 @@ if (!env.REMOTION_BROWSER && existsSync("/opt/pw-browsers")) {
   if (bin && existsSync(bin)) env.REMOTION_BROWSER = bin;
 }
 
-const props = JSON.stringify({ id, traduction: !args.includes("--sans-traduction"), voix: null });
+const props = JSON.stringify({ id, voix: null });
 execFileSync("npx", ["remotion", "render", id, join("out", `${id}.mp4`), "--codec=h264", "--crf=20", `--props=${props}`], { stdio: "inherit", cwd: root, env });

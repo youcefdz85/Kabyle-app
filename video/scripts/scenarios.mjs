@@ -26,7 +26,7 @@ for (const h of histoires) {
   md += `\n---\n\n## ${h.titre}\n\n*${h.resume}*\n\n`;
   md += `- Dossier des voix : \`public/voix/${h.id}/\`\n`;
   md += `- Personnages : ${Object.values(h.personnages).map((p) => p.nom).join(", ")}\n`;
-  if (h.accroche) md += `- Texte en haut de l'écran : « ${h.accroche} »\n`;
+  if (h.accroche) md += `- Idée de titre pour la publication : « ${h.accroche} »\n`;
   let n = 0;
   h.scenes.forEach((s, i) => {
     md += `\n**${h.scenes.length > 1 ? `Scène ${i + 1} — ` : ""}${decors[s.decor]}**\n\n`;
