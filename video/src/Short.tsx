@@ -53,7 +53,11 @@ export const Short: React.FC<ShortProps> = ({ id, traduction, voix }) => {
   const fx = interpolate(zoomIn, [0, 1], [W / 2, px(beat.line.qui)]);
   const fy = interpolate(zoomIn, [0, 1], [H / 2, GROUND - 560 * speakerScale]);
   const s = drift * (1 + zoomIn * 0.45);
-  const cam = `translate(${W / 2},${H / 2}) scale(${s}) translate(${-fx},${-fy})`;
+  // Ne jamais montrer le bord du décor.
+  const clamp = (v: number, half: number, size: number) => Math.min(size - half, Math.max(half, v));
+  const cx = clamp(fx, W / (2 * s), W);
+  const cy = clamp(fy, H / (2 * s), H);
+  const cam = `translate(${W / 2},${H / 2}) scale(${s}) translate(${-cx},${-cy})`;
 
   // Le personnage le plus proche de chacun, pour savoir où il regarde.
   const faceTo = (id: string) => {
