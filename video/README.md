@@ -20,6 +20,7 @@ Toutes les histoires, avec les répliques numérotées à enregistrer, sont dans
 6. La cueillette des olives
 7. Le mariage
 8. Le banc de tajmaɛt
+9. L'appel de Yemma (un appel téléphonique, en champ-contrechamp)
 
 ## Installer (une fois)
 
@@ -58,9 +59,9 @@ Ce que tu peux régler pour chaque réplique :
 | Champ | Choix |
 |---|---|
 | `qui` | Le personnage qui parle. |
-| `visage` | `neutre`, `content`, `rire`, `colere`, `triste`, `surpris`, `choque`, `malin`, `gene`, `fatigue` |
+| `visage` | `neutre`, `pleure`, `content`, `rire`, `colere`, `triste`, `surpris`, `choque`, `malin`, `gene`, `fatigue` |
 | `pose` | `repos`, `salut`, `montre`, `mains-hanches`, `bras-leves`, `haussement`, `telephone`, `tient`, `bras-croises`, `facepalm`, `mange` |
-| `tient` | `telephone`, `valise`, `huile`, `assiette`, `louche`, ou `rien` pour lâcher l'objet |
+| `tient` | `telephone`, `valise`, `huile`, `assiette`, `louche`, `sandwich`, ou `rien` pour lâcher l'objet |
 | `reactions` | Ce que font les autres pendant la réplique, ex. `{ setti: { visage: "colere" } }` |
 | `saut`, `tremble`, `zoom` | `true` pour sauter, trembler, ou faire un gros plan (bien pour la chute) |
 | `pause` | Silence après la réplique, en secondes |
@@ -71,7 +72,13 @@ Ce que tu peux régler pour chaque réplique :
 `src/characters/Stickman.tsx`.
 
 **Décors :** `village`, `nuit` (le village le soir), `tajmat` (la place avec la
-fontaine et le banc), `maison` (murs peints, tapis, poteries). Ils sont dessinés
-dans `src/scenes/Decor.tsx`.
+fontaine et le banc), `maison` (murs peints, tapis, poteries), `salon` (la
+banquette avec ses coussins kabyles) et `bureau` (un bureau à Paris). Ils sont
+dessinés dans `src/scenes/Decor.tsx`.
+
+Pour chaque scène, tu peux aussi choisir qui est assis (`assis: ["yemma"]`), un
+plan rapproché (`cadre: "serre"`) et le sens du regard (`regard: { yemma: 1 }`).
+Pour un appel téléphonique, alterne des scènes d'une seule réplique entre les deux
+décors : voir `src/episodes/l-appel-de-yemma.ts`.
 
 Remotion est gratuit pour un particulier ou une petite équipe ; une entreprise plus grande a besoin d'une licence (voir remotion.dev/license).

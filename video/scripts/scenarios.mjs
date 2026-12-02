@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 import { histoires } from "../src/episodes/index.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const decors = { village: "le village", nuit: "le village, la nuit", tajmat: "tajmaɛt (la place du village)", maison: "la maison" };
+const decors = { village: "le village", nuit: "le village, la nuit", tajmat: "tajmaɛt (la place du village)", maison: "la maison", salon: "le salon de Yemma", bureau: "le bureau de Mokrane, à Paris" };
 const jeu = (r) => [r.visage, r.saut && "saute", r.tremble && "tremble", r.zoom && "gros plan"].filter(Boolean).join(", ");
 
 let md = `# Scénarios

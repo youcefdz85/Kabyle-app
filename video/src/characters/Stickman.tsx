@@ -116,20 +116,22 @@ function Fouta({ id }: { id: string }) {
   );
 }
 
-function Body({ look, uid }: { look: Look; uid: string }) {
+function Body({ look, uid, sit }: { look: Look; uid: string; sit: boolean }) {
   const o = OUTFITS[look];
   const stroke = { stroke: INK, strokeWidth: LINE, strokeLinejoin: "round" as const };
   if (o.kind === "dress") {
-    const d = "M-60,-548 Q0,-562 60,-548 L130,-52 Q0,-28 -130,-52 Z";
+    const d = sit
+      ? "M-60,-548 Q0,-562 60,-548 L82,-332 L232,-334 Q250,-300 238,-250 L-96,-250 Q-108,-300 -80,-332 Z"
+      : "M-60,-548 Q0,-562 60,-548 L130,-52 Q0,-28 -130,-52 Z";
     return (
       <g>
         <clipPath id={`${uid}-dress`}>
           <path d={d} />
         </clipPath>
         <path d={d} fill={o.top} />
-        <Bands id={`${uid}-dress`} colors={o.bands!} ys={[-480, -170, -110]} />
+        <Bands id={`${uid}-dress`} colors={o.bands!} ys={sit ? [-480, -318] : [-480, -170, -110]} />
         <path d={d} fill="none" {...stroke} />
-        {o.fouta ? <Fouta id={`${uid}-fouta`} /> : <rect x={-80} y={-342} width={160} height={16} rx={6} fill={k.yellow} {...stroke} strokeWidth={5} />}
+        {o.fouta && !sit ? <Fouta id={`${uid}-fouta`} /> : <rect x={-80} y={-342} width={160} height={16} rx={6} fill={k.yellow} {...stroke} strokeWidth={5} />}
         {/* Broche en argent (tabzimt) */}
         <circle cx={0} cy={-505} r={15} fill={k.silver} {...stroke} strokeWidth={4} />
         <circle cx={0} cy={-505} r={5} fill={k.red} />
@@ -139,9 +141,15 @@ function Body({ look, uid }: { look: Look; uid: string }) {
   if (o.kind === "burnous") {
     return (
       <g>
-        <path d="M-66,-552 Q0,-566 66,-552 Q128,-300 160,-42 Q0,-22 -160,-42 Q-128,-300 -66,-552 Z" fill={o.top} {...stroke} />
-        <path d="M-20,-545 L20,-545 L34,-36 L-34,-36 Z" fill="#fbfaf6" {...stroke} strokeWidth={5} />
-        <path d="M-60,-420 Q-90,-250 -112,-60 M60,-420 Q90,-250 112,-60" fill="none" stroke="#d6c8a8" strokeWidth={5} />
+        {sit ? (
+          <path d="M-66,-552 Q0,-566 66,-552 Q100,-400 96,-336 L240,-336 Q258,-300 246,-246 L-110,-246 Q-120,-400 -66,-552 Z" fill={o.top} {...stroke} />
+        ) : (
+          <>
+            <path d="M-66,-552 Q0,-566 66,-552 Q128,-300 160,-42 Q0,-22 -160,-42 Q-128,-300 -66,-552 Z" fill={o.top} {...stroke} />
+            <path d="M-20,-545 L20,-545 L34,-36 L-34,-36 Z" fill="#fbfaf6" {...stroke} strokeWidth={5} />
+            <path d="M-60,-420 Q-90,-250 -112,-60 M60,-420 Q90,-250 112,-60" fill="none" stroke="#d6c8a8" strokeWidth={5} />
+          </>
+        )}
       </g>
     );
   }
@@ -167,6 +175,34 @@ function Body({ look, uid }: { look: Look; uid: string }) {
           <path d="M0,-42 V42 M-28,-36 C-28,-6 28,-6 28,-36 M-28,36 C-28,6 28,6 28,36" />
         </g>
       )}
+    </g>
+  );
+}
+
+/** Assis : cuisses vers l'avant, tibias vers le sol (les pieds sont à y = -SIT_DROP). */
+const SIT_DROP = 70;
+function SitLegs({ look }: { look: Look }) {
+  const o = OUTFITS[look];
+  const legs = [-14, 0].map((off) => {
+    const hip: Pt = [HIP.x + off, HIP.y];
+    const knee: Pt = [200 + off, HIP.y - 6];
+    const foot: Pt = [212 + off, -SIT_DROP - 6];
+    return { hip, knee, foot };
+  });
+  return (
+    <g>
+      {legs.map(({ hip, knee, foot }, i) => (
+        <g key={i}>
+          <polyline points={`${hip.join(",")} ${knee.join(",")} ${foot.join(",")}`} fill="none" stroke={INK} strokeWidth={15} strokeLinecap="round" strokeLinejoin="round" />
+          {o.pants && (
+            <>
+              <polyline points={`${hip.join(",")} ${knee.join(",")}${o.shorts ? "" : ` ${foot[0]},${foot[1] - 34}`}`} fill="none" stroke={INK} strokeWidth={50} strokeLinecap="round" strokeLinejoin="round" />
+              <polyline points={`${hip.join(",")} ${knee.join(",")}${o.shorts ? "" : ` ${foot[0]},${foot[1] - 34}`}`} fill="none" stroke={o.pants} strokeWidth={38} strokeLinecap="round" strokeLinejoin="round" />
+            </>
+          )}
+          <ellipse cx={foot[0] + 16} cy={foot[1] - 4} rx={34} ry={16} fill={o.shoes} stroke={INK} strokeWidth={5} />
+        </g>
+      ))}
     </g>
   );
 }
@@ -206,7 +242,27 @@ const brow = (cx: number, cy: number, angle: number, color: string, width = 9) =
   <path d={`M${cx - 24},${cy} Q${cx},${cy - 9} ${cx + 24},${cy}`} transform={`rotate(${angle} ${cx} ${cy})`} fill="none" stroke={color} strokeWidth={width} strokeLinecap="round" />
 );
 
-function Face({ visage, talk, blink, look }: { visage: Visage; talk: number | null; blink: boolean; look: Look }) {
+/** Larmes qui coulent des deux yeux. */
+function Tears({ eyes, frame }: { eyes: Pt[]; frame: number }) {
+  return (
+    <g>
+      {eyes.map(([x, y], i) => {
+        const tx = x + (i ? 14 : -14);
+        return (
+          <g key={i}>
+            <path d={`M${tx - 9},${y + 28} Q${tx - 13},${y + 70} ${tx - 6},${y + 104} L${tx + 8},${y + 104} Q${tx + 13},${y + 70} ${tx + 9},${y + 28} Z`} fill="#6fb8ff" stroke={INK} strokeWidth={3} />
+            {[0, 1].map((d) => {
+              const t = ((frame + d * 9 + i * 5) % 18) / 18;
+              return <ellipse key={d} cx={tx + (i ? 10 : -10) * t} cy={y + 110 + t * 60} rx={7} ry={10} fill="#6fb8ff" stroke={INK} strokeWidth={2.5} opacity={1 - t} />;
+            })}
+          </g>
+        );
+      })}
+    </g>
+  );
+}
+
+function Face({ visage, talk, blink, look, frame }: { visage: Visage; talk: number | null; blink: boolean; look: Look; frame: number }) {
   const fx = 18;
   const eyes: Pt[] = [
     [-30 + fx, -705],
@@ -222,7 +278,7 @@ function Face({ visage, talk, blink, look }: { visage: Visage; talk: number | nu
 
   // Sourcils : [hauteur, angle gauche, angle droit]
   const brows: Record<Visage, [number, number, number]> = {
-    neutre: [-48, -4, 4], content: [-54, -10, 10], rire: [-54, -10, 10], colere: [-42, 22, -22], triste: [-50, -20, 20],
+    neutre: [-48, -4, 4], pleure: [-50, -22, 22], content: [-54, -10, 10], rire: [-54, -10, 10], colere: [-42, 22, -22], triste: [-50, -20, 20],
     surpris: [-62, -6, 6], choque: [-70, -8, 8], malin: [-44, 4, -14], gene: [-52, -16, 16], fatigue: [-44, 0, 0],
   };
   const [by, bl, br] = brows[visage];
@@ -242,6 +298,7 @@ function Face({ visage, talk, blink, look }: { visage: Visage; talk: number | nu
   } else {
     const m: Record<Visage, React.ReactNode> = {
       neutre: <path d={`M${mx - 18},${mouthY} L${mx + 18},${mouthY}`} />,
+      pleure: <path d={`M${mx - 26},${mouthY + 12} q9,-14 17,-4 t17,-4 t17,8`} />,
       content: <path d={`M${mx - 30},${mouthY - 6} Q${mx},${mouthY + 22} ${mx + 30},${mouthY - 6}`} />,
       rire: <path d={`M${mx - 36},${mouthY - 8} Q${mx},${mouthY + 52} ${mx + 36},${mouthY - 8} Z`} fill="#5a1414" />,
       colere: <path d={`M${mx - 24},${mouthY + 8} Q${mx},${mouthY - 10} ${mx + 24},${mouthY + 8}`} />,
@@ -273,6 +330,7 @@ function Face({ visage, talk, blink, look }: { visage: Visage; talk: number | nu
       {visage === "fatigue" && eyes.map(([x, y], i) => <path key={`b${i}`} d={`M${x - 18},${y + 44} Q${x},${y + 52} ${x + 18},${y + 44}`} fill="none" stroke="#8a7f9a" strokeWidth={4} />)}
       {visage === "colere" && <path d="M-70,-760 l14,10 l-14,10 M-56,-772 l10,14" stroke={k.red} strokeWidth={6} fill="none" strokeLinecap="round" />}
       {visage === "gene" && <path d="M-78,-740 q-14,22 0,30 q14,-8 0,-30 Z" fill="#7cc4ff" stroke={INK} strokeWidth={3} />}
+      {visage === "pleure" && <Tears eyes={eyes} frame={frame} />}
       {visage === "triste" && <path d={`M${eyes[0][0] - 6},${eyes[0][1] + 38} q-10,20 0,26 q10,-6 0,-26 Z`} fill="#7cc4ff" stroke={INK} strokeWidth={3} />}
       {(look === "setti" || look === "jeddi" || look === "rabah") && (
         <path d={`M${eyes[1][0] + 40},${eyes[1][1] + 4} q8,6 6,16 M${eyes[0][0] - 40},${eyes[0][1] + 4} q-8,6 -6,16`} fill="none" stroke="#9a9a9a" strokeWidth={4} strokeLinecap="round" />
@@ -395,10 +453,12 @@ export type StickmanProps = {
   jump?: number;
   shake?: number;
   seed?: number;
+  /** Assis (sur un canapé, une chaise). */
+  sit?: boolean;
 };
 
 export const Stickman: React.FC<StickmanProps> = ({
-  look, uid, x, y, dir, frame, visage, from, pose, blend, objet, talk, jump = 0, shake = 0, seed = 0,
+  look, uid, x, y, dir, frame, visage, from, pose, blend, objet, talk, jump = 0, shake = 0, seed = 0, sit = false,
 }) => {
   const scale = lookScale(look);
   const blink = (frame + seed * 41) % 110 < 4;
@@ -449,22 +509,24 @@ export const Stickman: React.FC<StickmanProps> = ({
 
   return (
     <g transform={`translate(${x + shake},${y - jump}) scale(${dir * scale},${scale * (1 + breathe)})`}>
-      <ellipse cx={0} cy={0} rx={130} ry={20} fill="rgba(0,0,0,0.18)" transform={`scale(${1 - jump / 600},1)`} />
-      <Legs look={look} dy={jump} />
-      {look === "jeddi" && <line x1={-150} y1={-430} x2={-160} y2={-4} stroke="#6b4423" strokeWidth={14} strokeLinecap="round" />}
+      {!sit && <ellipse cx={0} cy={0} rx={130} ry={20} fill="rgba(0,0,0,0.18)" transform={`scale(${1 - jump / 600},1)`} />}
+      <g transform={sit ? `translate(0,${SIT_DROP})` : undefined}>
+      {sit ? <SitLegs look={look} /> : <Legs look={look} dy={jump} />}
+      {look === "jeddi" && !sit && <line x1={-150} y1={-430} x2={-160} y2={-4} stroke="#6b4423" strokeWidth={14} strokeLinecap="round" />}
       <g transform={`rotate(${headTilt} 0 -560)`}>
         <BehindHead look={look} />
       </g>
-      <Body look={look} uid={uid} />
+      <Body look={look} uid={uid} sit={sit} />
       <line x1={0} y1={-575} x2={0} y2={-540} stroke={INK} strokeWidth={15} />
       <g transform={`rotate(${headTilt} 0 -560)`}>
         <circle cx={HEAD.x} cy={HEAD.y} r={HEAD.r} fill="#fff" stroke={INK} strokeWidth={LINE} />
-        <Face visage={visage} talk={talk} blink={blink} look={look} />
+        <Face visage={visage} talk={talk} blink={blink} look={look} frame={frame} />
         <Headwear look={look} />
       </g>
       {drawArm(back, 0)}
       {drawArm(front, 1)}
       {objet && <Prop objet={objet} at={objHand} flip={dir} />}
+      </g>
     </g>
   );
 };

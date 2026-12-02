@@ -1,5 +1,6 @@
 import React from "react";
 import type { Decor as DecorName } from "../episodes/types";
+import { Sandwich } from "../characters/props";
 import { k } from "../kabyle";
 
 // Décors dessinés en SVG, 1080×1920, style dessin animé avec contours noirs.
@@ -259,8 +260,153 @@ function Maison() {
   );
 }
 
+/** Une frise kabyle (triangles, zigzag, losanges). */
+function Frieze({ y }: { y: number }) {
+  return (
+    <g transform={`translate(0,${y})`}>
+      <rect y={0} width={W} height={14} fill={k.red} />
+      {Array.from({ length: 28 }, (_, i) => (
+        <path key={i} d={`M${i * 40},14 l20,34 l20,-34 Z`} fill={INK} />
+      ))}
+      {Array.from({ length: 28 }, (_, i) => (
+        <path key={`d${i}`} d={`M${i * 40 + 20},62 l12,12 l-12,12 l-12,-12 Z`} fill={k.yellow} stroke={INK} strokeWidth={2} />
+      ))}
+      <rect y={94} width={W} height={10} fill={k.red} />
+    </g>
+  );
+}
+
+/** Coussin avec motif kabyle. */
+function Cushion({ x, y, w, h, base, motif }: { x: number; y: number; w: number; h: number; base: string; motif: string }) {
+  return (
+    <g transform={`translate(${x},${y})`}>
+      <rect width={w} height={h} rx={30} fill={base} {...o(5)} />
+      {[0.3, 0.7].map((f) => (
+        <g key={f}>
+          {Array.from({ length: Math.floor(w / 46) }, (_, i) => (
+            <path key={i} d={`M${18 + i * 46},${h * f} l20,-18 l20,18 l-20,18 Z`} fill={i % 2 ? motif : INK} />
+          ))}
+        </g>
+      ))}
+    </g>
+  );
+}
+
+/** Salon kabyle : la banquette avec ses coussins brodés. Les pieds sont à GROUND. */
+function Salon() {
+  return (
+    <g>
+      <rect width={W} height={H} fill="#f0dfc0" />
+      <rect y={0} width={W} height={150} fill="#6b4626" {...o(5)} />
+      <Frieze y={430} />
+      {/* Photo de famille */}
+      <g transform="translate(130,640)">
+        <rect width={230} height={180} fill="#a0703f" {...o(6)} />
+        <rect x={18} y={18} width={194} height={144} fill="#cfe9ff" />
+        {[60, 115, 170].map((cx, i) => (
+          <g key={cx}>
+            <circle cx={cx} cy={70} r={22} fill="#fff" stroke={INK} strokeWidth={4} />
+            <path d={`M${cx - 20},140 L${cx - 16},96 L${cx + 16},96 L${cx + 20},140 Z`} fill={[k.yellow, k.blue, k.green][i]} stroke={INK} strokeWidth={4} />
+          </g>
+        ))}
+      </g>
+      {/* Fenêtre */}
+      <g transform="translate(640,600)">
+        <rect width={300} height={340} fill="#bfe6ff" {...o(6)} />
+        <path d="M0,250 L80,150 L140,200 L210,110 L300,220 L300,340 L0,340 Z" fill="#8d9bb5" />
+        <path d="M188,138 L210,110 L232,140 Z" fill="#fff" />
+        <line x1={150} y1={0} x2={150} y2={340} stroke="#6b4626" strokeWidth={14} />
+        <line x1={0} y1={170} x2={300} y2={170} stroke="#6b4626" strokeWidth={14} />
+        <path d="M-30,-20 Q60,120 20,360 L-60,360 L-60,-20 Z M330,-20 Q240,120 280,360 L360,360 L360,-20 Z" fill={k.red} {...o(5)} />
+      </g>
+      {/* Banquette */}
+      <rect x={60} y={1060} width={960} height={330} rx={26} fill="#2f5d8a" {...o(6)} />
+      <Cushion x={110} y={1090} w={270} h={250} base={k.yellow} motif={k.red} />
+      <Cushion x={405} y={1090} w={270} h={250} base={k.red} motif={k.yellow} />
+      <Cushion x={700} y={1090} w={270} h={250} base={k.green} motif={k.yellow} />
+      <rect x={40} y={1370} width={1000} height={110} rx={22} fill="#386aa0" {...o(6)} />
+      <rect x={20} y={1150} width={90} height={330} rx={30} fill="#2f5d8a" {...o(6)} />
+      <rect x={970} y={1150} width={90} height={330} rx={30} fill="#2f5d8a" {...o(6)} />
+      <rect x={40} y={1478} width={1000} height={70} fill="#244a6e" {...o(6)} />
+      {/* Sol et tapis */}
+      <rect y={1548} width={W} height={380} fill="#b4643a" {...o(5)} />
+      <path d="M90,1590 L990,1590 L1060,1920 L20,1920 Z" fill={k.red} {...o(5)} />
+      {Array.from({ length: 9 }, (_, i) => (
+        <path key={i} d={`M${130 + i * 100},1700 l40,-50 l40,50 l-40,50 Z`} fill={i % 2 ? k.yellow : INK} />
+      ))}
+    </g>
+  );
+}
+
+/** Bureau à Paris : grande fenêtre sur les toits, fauteuil noir. */
+function Bureau() {
+  return (
+    <g>
+      <rect width={W} height={H} fill="#d9dde3" />
+      {/* Fenêtre sur Paris */}
+      <g transform="translate(160,380)">
+        <rect width={760} height={720} fill="#9fd3f5" {...o(7)} />
+        <path d="M0,560 L60,560 L60,520 L130,520 L130,580 L220,580 L220,500 L300,500 L300,560 L420,560 L420,520 L520,520 L520,590 L640,590 L640,530 L760,530 L760,720 L0,720 Z" fill="#9aa3b5" {...o(4)} />
+        {/* Tour Eiffel au loin */}
+        <path d="M540,520 L570,260 L578,260 L608,520 L592,520 Q574,470 556,520 Z M560,400 L588,400 M552,450 L596,450" fill="#7b8396" stroke="#5d6576" strokeWidth={5} />
+        <line x1={380} y1={0} x2={380} y2={720} stroke="#f4f4f4" strokeWidth={22} />
+        <line x1={0} y1={360} x2={760} y2={360} stroke="#f4f4f4" strokeWidth={22} />
+      </g>
+      {/* Bibliothèque */}
+      <g transform="translate(0,300)">
+        <rect width={130} height={1000} fill="#6b4626" {...o(5)} />
+        {[120, 320, 520, 720].map((y, r) => (
+          <g key={y}>
+            <rect x={0} y={y} width={130} height={16} fill="#4a2f19" />
+            {Array.from({ length: 5 }, (_, i) => (
+              <rect key={i} x={8 + i * 23} y={y - 110 + (i % 2) * 14} width={20} height={110 - (i % 2) * 14} fill={[k.red, k.blue, k.green, k.yellow, "#8a5a33"][(i + r) % 5]} stroke={INK} strokeWidth={3} />
+            ))}
+          </g>
+        ))}
+      </g>
+      <rect y={1480} width={W} height={440} fill="#8a8f99" {...o(5)} />
+      {/* Fauteuil de bureau */}
+      <rect x={330} y={1000} width={420} height={480} rx={60} fill="#232327" {...o(6)} />
+      <path d="M380,1060 L700,1060 M380,1160 L700,1160 M380,1260 L700,1260" stroke="#3a3a40" strokeWidth={8} />
+    </g>
+  );
+}
+
+/** Ce qui passe devant les personnages (le bureau de Mokrane). */
+export const Foreground: React.FC<{ name: DecorName }> = ({ name }) => {
+  if (name !== "bureau") return null;
+  return (
+    <g>
+      <rect x={-20} y={1380} width={1120} height={60} fill="#8a5a33" {...o(6)} />
+      <rect x={-20} y={1440} width={1120} height={500} fill="#6e4422" {...o(6)} />
+      <rect x={80} y={1500} width={380} height={330} rx={10} fill="none" stroke="#5a3519" strokeWidth={8} />
+      <rect x={620} y={1500} width={380} height={330} rx={10} fill="none" stroke="#5a3519" strokeWidth={8} />
+      {/* Papiers, tasse, drapeau amazigh, sandwich */}
+      <path d="M90,1386 L300,1372 L310,1394 L100,1404 Z" fill="#fff" {...o(4)} />
+      <g transform="translate(980,1300)">
+        <rect x={-36} y={0} width={72} height={84} rx={8} fill="#fff" {...o(5)} />
+        <path d="M36,20 q34,4 30,30 q-4,20 -30,18" fill="none" stroke={INK} strokeWidth={8} />
+      </g>
+      <g transform="translate(215,1180)">
+        <line x1={0} y1={0} x2={0} y2={210} stroke="#999" strokeWidth={8} />
+        <rect x={0} y={0} width={150} height={34} fill={k.blue} stroke={INK} strokeWidth={3} />
+        <rect x={0} y={34} width={150} height={34} fill={k.green} stroke={INK} strokeWidth={3} />
+        <rect x={0} y={68} width={150} height={34} fill={k.yellow} stroke={INK} strokeWidth={3} />
+        <g transform="translate(75,51) scale(0.36)" stroke={k.red} strokeWidth={14} fill="none" strokeLinecap="round">
+          <path d="M0,-42 V42 M-28,-36 C-28,-6 28,-6 28,-36 M-28,36 C-28,6 28,6 28,36" />
+        </g>
+      </g>
+      <g transform="translate(770,1390)">
+        <Sandwich />
+      </g>
+    </g>
+  );
+};
+
 export const Decor: React.FC<{ name: DecorName }> = ({ name }) => {
   if (name === "maison") return <Maison />;
   if (name === "tajmat") return <Tajmat night={false} />;
+  if (name === "salon") return <Salon />;
+  if (name === "bureau") return <Bureau />;
   return <Village night={name === "nuit"} />;
 };

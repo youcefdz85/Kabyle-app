@@ -13,17 +13,17 @@ export type Look =
   | "rabah";    // Dda Rabah, le voisin : casquette plate, gilet, grosse moustache
 
 /** Les décors (voir src/scenes/Decor.tsx). */
-export type Decor = "village" | "nuit" | "tajmat" | "maison";
+export type Decor = "village" | "nuit" | "tajmat" | "maison" | "salon" | "bureau";
 
 export type Visage =
-  | "neutre" | "content" | "rire" | "colere" | "triste" | "surpris" | "choque" | "malin" | "gene" | "fatigue";
+  | "neutre" | "pleure" | "content" | "rire" | "colere" | "triste" | "surpris" | "choque" | "malin" | "gene" | "fatigue";
 
 export type Pose =
   | "repos" | "salut" | "montre" | "mains-hanches" | "bras-leves" | "haussement"
   | "telephone" | "tient" | "bras-croises" | "facepalm" | "mange";
 
 /** Objets tenus dans la main. */
-export type Objet = "telephone" | "valise" | "huile" | "assiette" | "louche";
+export type Objet = "telephone" | "valise" | "huile" | "assiette" | "louche" | "sandwich";
 
 export type Etat = {
   visage?: Visage;
@@ -59,8 +59,14 @@ export type Scene = {
   decor: Decor;
   /** Qui est là, et où : 0 = bord gauche, 1 = bord droit. */
   places: Record<string, number>;
-  /** État de départ des personnages. */
+  /** État des personnages au début de la scène (sinon ils gardent celui de la scène d'avant). */
   debut?: Record<string, Etat>;
+  /** Qui est assis. */
+  assis?: string[];
+  /** "serre" : plan rapproché, comme pour un appel filmé de près. */
+  cadre?: "large" | "serre";
+  /** Forcer le sens du regard : 1 = vers la droite, -1 = vers la gauche. */
+  regard?: Record<string, 1 | -1>;
   repliques: Replique[];
 };
 

@@ -46,11 +46,23 @@ export const Prop: React.FC<{ objet: Objet; at: [number, number]; flip: 1 | -1 }
         <circle cx={28} cy={-18} r={8} fill="#e2b46a" stroke={INK} strokeWidth={3} />
       </g>
     )}
+    {objet === "sandwich" && <Sandwich />}
     {objet === "louche" && (
       <g>
         <line x1={0} y1={0} x2={0} y2={-120} stroke="#8a6a3a" strokeWidth={10} strokeLinecap="round" />
         <path d="M-28,-120 Q0,-80 28,-120 Z" fill="#b9b9b9" {...s} />
       </g>
     )}
+  </g>
+);
+
+/** Le sandwich de Mokrane (aussi posé sur son bureau). */
+export const Sandwich: React.FC = () => (
+  <g transform="translate(0,-20) rotate(-6)">
+    <path d="M-80,10 Q-84,-22 -40,-26 L60,-26 Q90,-22 86,10 Z" fill="#e3a857" {...s} />
+    <path d="M-78,10 L84,10 L80,22 L-74,22 Z" fill="#7cc35a" {...s} strokeWidth={4} />
+    <path d="M-74,22 L80,22 L74,34 L-70,34 Z" fill="#d9534f" {...s} strokeWidth={4} />
+    <path d="M-72,34 Q0,52 78,34 L74,46 Q0,62 -68,46 Z" fill="#e3a857" {...s} />
+    {[-50, -10, 30].map((x) => <path key={x} d={`M${x},-14 l10,-6`} stroke="#b67a35" strokeWidth={4} />)}
   </g>
 );

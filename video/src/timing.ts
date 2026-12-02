@@ -39,9 +39,11 @@ export function buildTimeline(h: Histoire, voix: Voix | null): Timeline {
   const beats: Beat[] = [];
   let t = LEAD;
   let n = 0;
+  // Chaque personnage garde son état d'une scène à l'autre (utile pour les appels en champ-contrechamp).
+  const last: Record<string, CharState> = {};
   h.scenes.forEach((scene, s) => {
     let state: Record<string, CharState> = {};
-    for (const id of Object.keys(scene.places)) state[id] = apply({ visage: "neutre", pose: "repos" }, scene.debut?.[id]);
+    for (const id of Object.keys(scene.places)) state[id] = apply(last[id] ?? { visage: "neutre", pose: "repos" }, scene.debut?.[id]);
     scene.repliques.forEach((line) => {
       n += 1;
       const voice = voix?.lignes?.[n - 1] ?? null;
@@ -52,6 +54,7 @@ export function buildTimeline(h: Histoire, voix: Voix | null): Timeline {
       for (const [id, e] of Object.entries(line.reactions ?? {})) if (after[id]) after[id] = apply(after[id], e);
       beats.push({ n, scene: s, line, start: t, talk, frames, voice, before: state, after });
       state = after;
+      Object.assign(last, after);
       t += frames;
     });
   });

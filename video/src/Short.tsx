@@ -4,7 +4,7 @@ import { Stickman, lookScale } from "./characters/Stickman";
 import { histoires } from "./episodes";
 import type { Histoire, Voix } from "./episodes/types";
 import { FONT, loadFonts } from "./fonts";
-import { Decor, GROUND, H, W } from "./scenes/Decor";
+import { Decor, Foreground, GROUND, H, W } from "./scenes/Decor";
 import { beatAt, buildTimeline } from "./timing";
 
 export type ShortProps = {
@@ -47,9 +47,14 @@ export const Short: React.FC<ShortProps> = ({ id, voix }) => {
   const drift = 1 + Math.min(0.04, (frame - sceneStart) / 6000);
   const zoomIn = beat.line.zoom ? interpolate(local, [0, 9], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) }) : 0;
   const speakerScale = lookScale(h.personnages[beat.line.qui].look);
-  const fx = interpolate(zoomIn, [0, 1], [W / 2, px(beat.line.qui)]);
-  const fy = interpolate(zoomIn, [0, 1], [H / 2, GROUND - 560 * speakerScale]);
-  const s = drift * (1 + zoomIn * 0.45);
+  // Plan serré : on cadre le haut du corps du personnage de la scène.
+  const tight = scene.cadre === "serre";
+  const base = tight ? 1.42 : 1;
+  const tx = tight ? px(ids[0]) : W / 2;
+  const ty = tight ? GROUND - 430 : H / 2;
+  const s = drift * base * (1 + zoomIn * (tight ? 0.18 : 0.45));
+  const fx = interpolate(zoomIn, [0, 1], [tx, px(beat.line.qui)]);
+  const fy = interpolate(zoomIn, [0, 1], [ty, GROUND - 560 * speakerScale]);
   // Ne jamais montrer le bord du décor.
   const clamp = (v: number, half: number, size: number) => Math.min(size - half, Math.max(half, v));
   const cx = clamp(fx, W / (2 * s), W);
@@ -57,7 +62,8 @@ export const Short: React.FC<ShortProps> = ({ id, voix }) => {
   const cam = `translate(${W / 2},${H / 2}) scale(${s}) translate(${-cx},${-cy})`;
 
   // Le personnage le plus proche de chacun, pour savoir où il regarde.
-  const faceTo = (id: string) => {
+  const faceTo = (id: string): 1 | -1 => {
+    if (scene.regard?.[id]) return scene.regard[id];
     const others = ids.filter((o) => o !== id);
     if (!others.length) return 1;
     const target = id === beat.line.qui ? others.reduce((a, b) => (Math.abs(px(b) - px(id)) < Math.abs(px(a) - px(id)) ? b : a)) : beat.line.qui;
@@ -99,9 +105,11 @@ export const Short: React.FC<ShortProps> = ({ id, voix }) => {
                   jump={jump}
                   shake={shake}
                   seed={i + cid.length}
+                  sit={scene.assis?.includes(cid)}
                 />
               );
             })}
+          <Foreground name={scene.decor} />
         </g>
       </svg>
 

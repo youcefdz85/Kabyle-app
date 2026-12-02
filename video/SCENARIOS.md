@@ -205,3 +205,79 @@ modifie les histoires là-bas, pas ici.
 | 07 | Jeddi | Oui. On se réunit encore la semaine prochaine. | content |
 | 08 | Amayas | Et le banc ? | surpris |
 | 09 | Dda Rabah | Le banc ? On l'a vendu. Pour acheter des chaises pour la réunion. | content, gros plan |
+
+---
+
+## L'appel de Yemma
+
+*Yemma appelle Mokrane en pleurant. Il panique. Ce n'est pas du tout ce qu'il croit… jusqu'au sandwich.*
+
+- Dossier des voix : `public/voix/l-appel-de-yemma/`
+- Personnages : Yemma, Mokrane
+- Idée de titre pour la publication : « Quand ta mère kabyle t'appelle en pleurant… »
+
+**Scène 1 — le salon de Yemma**
+
+| N° | Qui | Réplique (sens) | Jeu |
+|---|---|---|---|
+| 01 | Yemma | Allô… Mokrane… mon fils… | pleure |
+
+**Scène 2 — le bureau de Mokrane, à Paris**
+
+| N° | Qui | Réplique (sens) | Jeu |
+|---|---|---|---|
+| 02 | Mokrane | Yemma ?! Qu'est-ce qui se passe ? Pourquoi tu pleures ? | choque, tremble |
+
+**Scène 3 — le salon de Yemma**
+
+| N° | Qui | Réplique (sens) | Jeu |
+|---|---|---|---|
+| 03 | Yemma | C'est grave, mon fils… très grave… | pleure |
+
+**Scène 4 — le bureau de Mokrane, à Paris**
+
+| N° | Qui | Réplique (sens) | Jeu |
+|---|---|---|---|
+| 04 | Mokrane | Quelqu'un est malade ? Vava ? Jeddi ? Setti ? | choque |
+
+**Scène 5 — le salon de Yemma**
+
+| N° | Qui | Réplique (sens) | Jeu |
+|---|---|---|---|
+| 05 | Yemma | Non… tout le monde va bien… | pleure |
+
+**Scène 6 — le bureau de Mokrane, à Paris**
+
+| N° | Qui | Réplique (sens) | Jeu |
+|---|---|---|---|
+| 06 | Mokrane | Alors quoi ?! Parle, Yemma ! | colere, tremble |
+
+**Scène 7 — le salon de Yemma**
+
+| N° | Qui | Réplique (sens) | Jeu |
+|---|---|---|---|
+| 07 | Yemma | Ça fait trois jours que tu ne m'as pas appelée. | pleure, gros plan |
+
+**Scène 8 — le bureau de Mokrane, à Paris**
+
+| N° | Qui | Réplique (sens) | Jeu |
+|---|---|---|---|
+| 08 | Mokrane | Yemma… on s'est parlé hier. En vidéo. | fatigue |
+
+**Scène 9 — le salon de Yemma**
+
+| N° | Qui | Réplique (sens) | Jeu |
+|---|---|---|---|
+| 09 | Yemma | Ah oui. Bon… Et tu as mangé quoi, à midi ? | content |
+
+**Scène 10 — le bureau de Mokrane, à Paris**
+
+| N° | Qui | Réplique (sens) | Jeu |
+|---|---|---|---|
+| 10 | Mokrane | …Un sandwich. | gene, gros plan |
+
+**Scène 11 — le salon de Yemma**
+
+| N° | Qui | Réplique (sens) | Jeu |
+|---|---|---|---|
+| 11 | Yemma | UN SANDWICH ?! | pleure, tremble, gros plan |
