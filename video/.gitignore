@@ -1,0 +1,5 @@
+node_modules/
+out/
+# Generated voice files are rebuilt by `npm run voice`.
+public/voices/*/*
+!public/voices/*/custom/
