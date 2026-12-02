@@ -1,0 +1,207 @@
+# Scénarios
+
+Les répliques sont en français : c'est le sens de la scène. Dis-les en kabyle,
+à ta façon, avec tes propres expressions. Le numéro de chaque réplique est le
+nom de ton fichier : la réplique 03 → `public/voix/<histoire>/03.m4a`.
+
+Ce fichier est fabriqué à partir de `src/episodes/` par `npm run scenarios` :
+modifie les histoires là-bas, pas ici.
+
+---
+
+## Le téléphone de Jeddi
+
+*Jeddi appelle son petit-fils en France. Il crie. Dda Rabah veut l'aider… et crie encore plus fort.*
+
+- Dossier des voix : `public/voix/le-telephone-de-jeddi/`
+- Personnages : Jeddi, Dda Rabah
+
+**tajmaɛt (la place du village)**
+
+| N° | Qui | Réplique (sens) | Jeu |
+|---|---|---|---|
+| 01 | Jeddi | Allô ! Mokrane ! Tu m'entends ?! | colere, tremble |
+| 02 | Dda Rabah | Jeddi, pourquoi tu cries comme ça ? | gene |
+| 03 | Jeddi | Il est en France ! C'est loin, la France ! | neutre |
+| 04 | Dda Rabah | Donne. Moi, je sais faire. Il faut mettre le haut-parleur. | malin |
+| 05 | Dda Rabah | ALLÔ MOKRANE ! C'EST DDA RABAH ! | colere, saute, tremble |
+| 06 | Jeddi | Et toi, pourquoi tu cries ? | fatigue |
+| 07 | Dda Rabah | Ben… le haut-parleur, c'est pour parler plus haut ! | content, gros plan |
+
+---
+
+## Le couscous de Setti
+
+*Mokrane arrive de Paris et dit qu'il n'a pas faim. Personne ne dit non à Setti.*
+
+- Dossier des voix : `public/voix/le-couscous-de-setti/`
+- Personnages : Setti, Mokrane, Jeddi
+- Texte en haut de l'écran : « Quand tu dis à ta grand-mère kabyle que tu n'as pas faim… »
+
+**la maison**
+
+| N° | Qui | Réplique (sens) | Jeu |
+|---|---|---|---|
+| 01 | Setti | Mon fils ! Assieds-toi, tu as faim ? | content |
+| 02 | Mokrane | Non merci, Setti. J'ai mangé un sandwich dans l'avion. | content |
+| 03 | Setti | Un sandwich ?! Ce n'est pas de la nourriture, ça ! Tiens, mange. | choque, tremble |
+| 04 | Mokrane | C'est trop bon ! Mais là, je n'ai vraiment plus faim. | content |
+| 05 | Setti | Plus faim ? Tu es malade, mon fils. Encore une assiette. | colere |
+| 06 | Mokrane | Setti, je te jure, je vais exploser ! | choque, saute |
+| 07 | Jeddi | Laisse tomber. Personne ne dit non à Setti. Moi, j'ai essayé une fois. En 1974. | rire |
+| 08 | Setti | Voilà. Et après, il y a le dessert. | malin |
+| 09 | Mokrane | Quelqu'un peut appeler l'ambassade ? | triste, gros plan |
+
+---
+
+## L'huile d'olive
+
+*Chez les Kabyles, l'huile d'olive soigne tout. Vraiment tout.*
+
+- Dossier des voix : `public/voix/l-huile-d-olive/`
+- Personnages : Amayas, Yemma
+- Texte en haut de l'écran : « Les mamans kabyles et l'huile d'olive… »
+
+**la maison**
+
+| N° | Qui | Réplique (sens) | Jeu |
+|---|---|---|---|
+| 01 | Amayas | Yemma, j'ai mal à la tête. | triste |
+| 02 | Yemma | Mets un peu d'huile d'olive. | content |
+| 03 | Amayas | Yemma, j'ai mal au ventre. | triste |
+| 04 | Yemma | Une cuillère d'huile d'olive. | content |
+| 05 | Amayas | Yemma ! Mon téléphone est tombé, l'écran est cassé ! | choque, saute |
+| 06 | Yemma | …Huile d'olive. | malin |
+| 07 | Amayas | Yemma ! C'est un téléphone ! | colere |
+| 08 | Yemma | Et alors ? Ton grand-père a vécu jusqu'à 98 ans avec l'huile d'olive. Et sans téléphone ! | colere, gros plan |
+
+---
+
+## Les invités
+
+*Les cousins « passent juste dire bonjour ». Yemma prépare un festin. Ils restent cinq minutes.*
+
+- Dossier des voix : `public/voix/les-invites/`
+- Personnages : Yemma, Vava
+- Texte en haut de l'écran : « Quand des invités « passent juste dire bonjour »… »
+
+**Scène 1 — la maison**
+
+| N° | Qui | Réplique (sens) | Jeu |
+|---|---|---|---|
+| 01 | Vava | Les cousins de Tizi arrivent. Ils passent juste dire bonjour. | content |
+| 02 | Yemma | Quoi ?! Maintenant ?! | choque, saute |
+| 03 | Vava | Ne t'inquiète pas. Cinq minutes, ils ont dit. | neutre |
+| 04 | Yemma | Personne ne passe « juste dire bonjour » ! Sors le couscous, les gâteaux, le café… et cache tes chaussettes ! | colere, tremble |
+
+**Scène 2 — le village, la nuit**
+
+| N° | Qui | Réplique (sens) | Jeu |
+|---|---|---|---|
+| 05 | Vava | Ils sont restés cinq minutes. | gene |
+| 06 | Yemma | Cinq minutes ?! J'ai fait trois plats et deux sortes de gâteaux ! | colere |
+| 07 | Vava | Mais ils ont dit qu'ils revenaient demain. Avec toute la famille. | gene |
+| 08 | Yemma | …Toute la famille ? | choque, gros plan |
+
+---
+
+## L'émigré
+
+*Mokrane rentre au village pour l'été. Tout le monde attend ses cadeaux. La valise a un autre plan.*
+
+- Dossier des voix : `public/voix/l-emigre/`
+- Personnages : Mokrane, Dda Rabah, Tinhinan
+- Texte en haut de l'écran : « Quand l'émigré rentre au village pour l'été… »
+
+**le village**
+
+| N° | Qui | Réplique (sens) | Jeu |
+|---|---|---|---|
+| 01 | Mokrane | Bonjour le village ! L'émigré est de retour ! | content, saute |
+| 02 | Dda Rabah | Mokrane ! Tu m'as ramené le parfum que je t'ai demandé ? | content |
+| 03 | Tinhinan | Et mes baskets ? Pointure trente-huit ! | content |
+| 04 | Mokrane | Euh… oui, oui. Tout est dans la valise. | gene |
+| 05 | Dda Rabah | Et le chargeur pour ta tante ? Et le fromage pour ton oncle ? | malin |
+| 06 | Tinhinan | Attends… elle est toute légère, ta valise. Elle est vide ! | surpris |
+| 07 | Mokrane | Évidemment ! Elle est là pour ramener l'huile d'olive, les figues sèches et le couscous de ma mère ! | malin, gros plan |
+| 08 | Dda Rabah | …Et le parfum ? | colere |
+
+---
+
+## La cueillette des olives
+
+*Mokrane vient « aider » pour les olives. Jeddi a 85 ans et trois sacs pleins.*
+
+- Dossier des voix : `public/voix/les-olives/`
+- Personnages : Jeddi, Mokrane
+- Texte en haut de l'écran : « Le cousin de Paris à la cueillette des olives… »
+
+**Scène 1 — le village, la nuit**
+
+| N° | Qui | Réplique (sens) | Jeu |
+|---|---|---|---|
+| 01 | Jeddi | Demain, on ramasse les olives. Réveil à cinq heures. | content |
+| 02 | Mokrane | Cinq heures ?! Du matin ? Ça existe, ça ? | choque, saute |
+
+**Scène 2 — le village**
+
+| N° | Qui | Réplique (sens) | Jeu |
+|---|---|---|---|
+| 03 | Mokrane | Je suis épuisé… Attends, je poste une photo : « Retour aux racines ». | fatigue |
+| 04 | Jeddi | Ça fait dix minutes que tu as commencé. | malin |
+| 05 | Mokrane | Jeddi… tu as quel âge, déjà ? | gene |
+| 06 | Jeddi | Quatre-vingt-cinq ans. Et j'ai déjà rempli trois sacs. | content |
+| 07 | Mokrane | …Tu peux me prendre en photo avec un de tes sacs ? | content, gros plan |
+
+---
+
+## Le mariage
+
+*Yemma trouve que Mokrane est en retard pour se marier. Elle a déjà un plan. Et des invitées.*
+
+- Dossier des voix : `public/voix/le-mariage/`
+- Personnages : Yemma, Mokrane
+- Texte en haut de l'écran : « Quand tu as 30 ans et que tu n'es toujours pas marié… »
+
+**la maison**
+
+| N° | Qui | Réplique (sens) | Jeu |
+|---|---|---|---|
+| 01 | Yemma | Mon fils, tu as trente ans. Quand est-ce que tu te maries ? | malin |
+| 02 | Mokrane | Yemma, je suis encore jeune ! | gene |
+| 03 | Yemma | À ton âge, ton père avait déjà cinq enfants, une maison et deux oliviers ! | colere |
+| 04 | Mokrane | Et moi, j'ai une console et une trottinette électrique. | content |
+| 05 | Yemma | Ne t'inquiète pas. J'ai trouvé quelqu'un : la fille des voisins. | malin |
+| 06 | Mokrane | Laquelle ? Ils ont sept filles ! | surpris |
+| 07 | Yemma | Tu choisiras. Je les ai toutes invitées pour le café. Demain. | content |
+| 08 | Mokrane | Toutes les sept ?! | choque, saute |
+| 09 | Yemma | Et leurs mères. | malin, gros plan |
+
+---
+
+## Le banc de tajmaɛt
+
+*Réunion à tajmaɛt pour décider où mettre le nouveau banc. Trois heures plus tard…*
+
+- Dossier des voix : `public/voix/le-banc-de-tajmat/`
+- Personnages : Dda Rabah, Jeddi, Amayas
+- Texte en haut de l'écran : « Une réunion de village en Kabylie… »
+
+**Scène 1 — tajmaɛt (la place du village)**
+
+| N° | Qui | Réplique (sens) | Jeu |
+|---|---|---|---|
+| 01 | Dda Rabah | Réunion de tajmaɛt ! Un seul sujet aujourd'hui : où mettre le nouveau banc ? | content |
+| 02 | Jeddi | Sous l'olivier. Il y a de l'ombre. | neutre |
+| 03 | Dda Rabah | Non. Devant la fontaine. Comme ça, on voit qui passe. | malin |
+| 04 | Jeddi | Sous l'olivier ! Mon père s'asseyait sous l'olivier ! | colere, tremble |
+| 05 | Dda Rabah | Ton père s'asseyait partout ! Il était toujours fatigué ! | colere |
+
+**Scène 2 — le village, la nuit**
+
+| N° | Qui | Réplique (sens) | Jeu |
+|---|---|---|---|
+| 06 | Amayas | Jeddi, ça fait trois heures. Alors, vous avez décidé ? | neutre |
+| 07 | Jeddi | Oui. On se réunit encore la semaine prochaine. | content |
+| 08 | Amayas | Et le banc ? | surpris |
+| 09 | Dda Rabah | Le banc ? On l'a vendu. Pour acheter des chaises pour la réunion. | content, gros plan |

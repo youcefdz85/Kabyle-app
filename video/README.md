@@ -1,88 +1,84 @@
-# Kabyle 3D videos
+# Shorts kabyles
 
-3D animated videos about Kabyle culture and humour, voiced in French, with
-real Kabyle words spoken by a native speaker.
+Des petites histoires drôles de la vie kabyle, en dessin animé « stickman »,
+au format vertical (YouTube Shorts, Reels, TikTok). **Les voix, c'est toi, en kabyle** :
+tu enregistres chaque réplique, et la vidéo s'adapte à tes enregistrements.
+La bouche des personnages bouge avec ta voix.
 
-- **three.js** (through React Three Fiber) draws the 3D scenes and characters.
-- **Remotion** sequences them, adds the audio and the captions, and renders MP4.
-- Every episode comes in **9:16** (Shorts, Reels, TikTok) and **16:9** (YouTube).
+Ce dossier ne touche pas à l'appli Awal et n'utilise pas ses enregistrements.
 
-Nothing here changes the Awal app: this folder isn't published to GitHub Pages.
+## Les histoires
 
-## Set up (once)
+Toutes les histoires, avec les répliques numérotées à enregistrer, sont dans
+**[SCENARIOS.md](SCENARIOS.md)** :
 
-You need [Node.js](https://nodejs.org) 22.18 or newer, `ffmpeg`, and `espeak-ng`
-for the free offline French voice.
+1. Le téléphone de Jeddi
+2. Le couscous de Setti
+3. L'huile d'olive
+4. Les invités
+5. L'émigré
+6. La cueillette des olives
+7. Le mariage
+8. Le banc de tajmaɛt
+
+## Installer (une fois)
+
+Il faut [Node.js](https://nodejs.org) 22.18 ou plus récent et `ffmpeg`
+(Mac : `brew install ffmpeg`, Windows : `winget install ffmpeg`).
 
     cd video
     npm install
 
-Install the other tools:
-- macOS: `brew install ffmpeg espeak-ng`
-- Ubuntu/Debian: `sudo apt install ffmpeg espeak-ng mbrola mbrola-fr1 mbrola-fr4`
-- Windows: `winget install ffmpeg` and the espeak-ng installer from its GitHub releases.
+## Faire un short
 
-## Make a video
+1. **Enregistre tes voix.** Une réplique = un fichier, nommé avec son numéro dans
+   SCENARIOS.md : `01.m4a`, `02.m4a`… Un mémo vocal du téléphone suffit.
+   Mets-les dans `public/voix/<histoire>/`, par exemple
+   `public/voix/le-telephone-de-jeddi/01.m4a`.
+   Pas besoin de couper les silences au début et à la fin : c'est fait automatiquement.
+2. **Prépare les voix :** `npm run voix -- le-telephone-de-jeddi`.
+   La liste montre ce qui est enregistré et ce qui manque.
+3. **Regarde le résultat :** `npm run studio`. Les répliques pas encore enregistrées
+   ont un bandeau rouge et des durées estimées.
+4. **Fais le MP4 :** `npm run rendu -- le-telephone-de-jeddi`. La vidéo est dans `out/`.
+   Ajoute `--sans-traduction` pour enlever la traduction française.
 
-    npm run voice -- couscous-de-setti     # build the voice track
-    npm run studio                         # preview and edit in the browser
-    npm run render -- couscous-de-setti    # write MP4s to out/
+## Les sous-titres
 
-`npm run render -- couscous-de-setti vertical` renders only the 9:16 version.
-
-## Write a new episode
-
-1. Copy `src/episodes/couscous-de-setti.ts` to a new file, for example `src/episodes/le-mariage.ts`.
-2. Change `id`, `title`, the characters and the lines.
-3. Add it to the list in `src/episodes/index.ts`.
-4. Run `npm run voice -- le-mariage`, then preview in the studio.
-
-Each line looks like this:
+Par défaut, les sous-titres montrent le texte français. Pour des sous-titres en
+kabyle, écris ce que tu as dit dans `kab` (dans le fichier de l'histoire, dans
+`src/episodes/`). Le kabyle s'affiche alors en gros, mot par mot, avec la
+traduction française en petit dessous. Les lettres ɛ, ɣ, ḍ, č, ṛ, ẓ… sont prises en charge.
 
 ```ts
-{ who: "setti", kab: "Seksu", clip: "table-seksu", kabMeaning: "Couscous", action: "point",
-  fr: "Un sandwich ? Ce n'est pas de la nourriture, ça. Tiens, mange." }
+{ qui: "jeddi", visage: "colere", kab: "Allô ! A Mokrane !…", fr: "Allô ! Mokrane ! Tu m'entends ?!" },
 ```
 
-| Field | What it does |
+## Écrire une nouvelle histoire
+
+Copie un fichier de `src/episodes/`, change l'`id`, le titre et les répliques,
+ajoute-le à la liste dans `src/episodes/index.ts`, puis lance `npm run scenarios`
+pour mettre SCENARIOS.md à jour.
+
+Ce que tu peux régler pour chaque réplique :
+
+| Champ | Choix |
 |---|---|
-| `who` | The character speaking. |
-| `kab` | Kabyle words, said first and shown in a big badge. |
-| `clip` | The native-speaker recording of `kab`: a file name from the app's `audio/` folder, without the extension. |
-| `kabMeaning` | French meaning shown under the badge. |
-| `fr` | The French line: spoken by the voice and shown as word-by-word captions. |
-| `action` | `wave`, `laugh`, `shrug`, `point`, `nod`, `jump` or `eat`. |
-| `pause` | Extra silence after the line, in seconds. |
+| `qui` | Le personnage qui parle. |
+| `visage` | `neutre`, `content`, `rire`, `colere`, `triste`, `surpris`, `choque`, `malin`, `gene`, `fatigue` |
+| `pose` | `repos`, `salut`, `montre`, `mains-hanches`, `bras-leves`, `haussement`, `telephone`, `tient`, `bras-croises`, `facepalm`, `mange` |
+| `tient` | `telephone`, `valise`, `huile`, `assiette`, `louche`, ou `rien` pour lâcher l'objet |
+| `reactions` | Ce que font les autres pendant la réplique, ex. `{ setti: { visage: "colere" } }` |
+| `saut`, `tremble`, `zoom` | `true` pour sauter, trembler, ou faire un gros plan (bien pour la chute) |
+| `pause` | Silence après la réplique, en secondes |
 
-Settings: `village` (houses with tile roofs, olive trees, prickly pears, the
-Djurdjura) and `house` (painted walls, clay jars, rug, couscous on the meida).
-Characters: `setti`, `jeddi`, `mokrane`, `yemma`. They're built in
-`src/three/Character.tsx` and the settings in `src/three/World.tsx`. The Kabyle
-motifs (dresses, scarf, fouta, walls, pottery, rug) are in `src/three/patterns.ts`.
+**Personnages :** `setti` (grand-mère), `jeddi` (grand-père), `yemma` (la mère),
+`vava` (le père), `mokrane` (le cousin de Paris), `tinhinan` (la cousine),
+`amayas` (le petit), `rabah` (Dda Rabah, le voisin). Ils sont dessinés dans
+`src/characters/Stickman.tsx`.
 
-## Better voices
+**Décors :** `village`, `nuit` (le village le soir), `tajmat` (la place avec la
+fontaine et le banc), `maison` (murs peints, tapis, poteries). Ils sont dessinés
+dans `src/scenes/Decor.tsx`.
 
-The free voice (espeak-ng) sounds robotic. For natural French voices, set an API key
-before `npm run voice`:
-
-- **ElevenLabs** (best): `export ELEVENLABS_API_KEY=...` and put a voice id in each
-  character's `voice.elevenlabs`.
-- **OpenAI**: `export OPENAI_API_KEY=...`. Each character's `voice.openai` and
-  `voice.style` choose the voice and the tone.
-
-Lines that haven't changed are not generated again.
-
-## Your own recordings, including whole lines in Kabyle
-
-Put a recording at `public/voices/<episode id>/custom/s<scene>-l<line>.m4a` (or `.wav`/`.mp3`)
-and run `npm run voice` again. It replaces that line's voice, so you can dub any line,
-or a whole episode, in Kabyle. Numbers start at 0: the first line of the second scene is `s1-l0`.
-Lips and timing follow the recording automatically.
-
-To use more native Kabyle words, record them in the app's studio (`#/record`) and put
-them in `../audio/`. Every file there can be used as a `clip`.
-
-## Background music
-
-Put a music file you have the rights to in `public/music/` and add
-`music: "file.mp3"` to the episode. It gets quieter while someone speaks.
+Remotion est gratuit pour un particulier ou une petite équipe ; une entreprise plus grande a besoin d'une licence (voir remotion.dev/license).

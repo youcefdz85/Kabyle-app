@@ -1,6 +1,21 @@
-import { couscousDeSetti } from "./couscous-de-setti.ts";
-import type { Episode } from "./types.ts";
+import type { Histoire } from "./types.ts";
+import { leTelephoneDeJeddi } from "./le-telephone-de-jeddi.ts";
+import { leCouscousDeSetti } from "./le-couscous-de-setti.ts";
+import { lHuileDOlive } from "./l-huile-d-olive.ts";
+import { lesInvites } from "./les-invites.ts";
+import { lEmigre } from "./l-emigre.ts";
+import { lesOlives } from "./les-olives.ts";
+import { leMariage } from "./le-mariage.ts";
+import { leBancDeTajmat } from "./le-banc-de-tajmat.ts";
 
-// Every episode listed here gets a vertical (Shorts/Reels/TikTok) and a
-// horizontal (YouTube) composition in Remotion Studio.
-export const episodes: Episode[] = [couscousDeSetti];
+// Chaque histoire de cette liste devient un short (1080×1920) dans Remotion Studio.
+export const histoires: Histoire[] = [
+  leTelephoneDeJeddi,
+  leCouscousDeSetti,
+  lHuileDOlive,
+  lesInvites,
+  lEmigre,
+  lesOlives,
+  leMariage,
+  leBancDeTajmat,
+];

@@ -52,7 +52,7 @@ Build and deployment → Source** and choose **GitHub Actions**.
 Once it's online, the app can be installed on a phone like a normal app and
 works offline.
 
-## 3D videos
-The [`video/`](video/README.md) folder makes 3D animated videos about Kabyle
-culture and humour (three.js + Remotion), voiced in French with native Kabyle
-words from `audio/`. It isn't part of the published app.
+## Kabyle shorts
+The [`video/`](video/README.md) folder makes short cartoon videos (stickman
+style) about Kabyle life and humour, voiced in Kabyle by you. The stories are
+in [`video/SCENARIOS.md`](video/SCENARIOS.md). It isn't part of the published app.
