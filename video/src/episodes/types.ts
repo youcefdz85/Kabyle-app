@@ -48,6 +48,8 @@ export type Replique = Etat & {
   qui: string;
   /** Avec le narrateur : ce personnage bouge les lèvres (quand le narrateur le cite). */
   parle?: string;
+  /** Le texte en kabyle, à lire pour la voix off (proposition, à corriger). */
+  kab?: string;
   /** Ce que le personnage dit, en français : le sens de la réplique, pour ta voix en kabyle. */
   fr: string;
   /** Réactions des autres pendant la réplique, ex. { setti: { visage: "colere" } }. */

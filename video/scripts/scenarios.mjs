@@ -35,7 +35,7 @@ for (const h of histoires) {
     md += `| N° | Qui | Réplique (sens) | Jeu |\n|---|---|---|---|\n`;
     for (const r of s.repliques) {
       n += 1;
-      md += `| ${String(n).padStart(2, "0")} | ${(h.personnages[r.qui]?.nom ?? "🎙 Narrateur")} | ${r.fr.replace(/\|/g, "/")} | ${jeu(h, r)} |\n`;
+      md += `| ${String(n).padStart(2, "0")} | ${(h.personnages[r.qui]?.nom ?? "🎙 Narrateur")} | ${r.kab ? `**${r.kab.replace(/\|/g, "/")}**<br>*${r.fr.replace(/\|/g, "/")}*` : r.fr.replace(/\|/g, "/")} | ${jeu(h, r)} |\n`;
     }
   });
   if (h.publication) md += `\n**Texte pour la publication :**\n\n${h.publication.split("\n").map((l) => `> ${l}`).join("\n")}\n`;

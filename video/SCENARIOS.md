@@ -297,26 +297,26 @@ modifie les histoires là-bas, pas ici.
 
 | N° | Qui | Réplique (sens) | Jeu |
 |---|---|---|---|
-| 01 | 🎙 Narrateur | Il était une fois deux frères, Yuba et Idir. Une année, la pluie n'est pas venue, puis l'orage a tout emporté. |  |
-| 02 | 🎙 Narrateur | Yuba s'est assis au bord de la route : « C'est la faute du ciel, de l'État, de la chance. Les riches ont tout, nous rien. » | on voit Yuba parler, colere, tremble |
-| 03 | 🎙 Narrateur | Idir a dit : « Le ciel ne m'écoute pas. Mais la terre, elle, me répond. » Et il est parti avec son sac de graines. | on voit Idir parler, neutre |
-| 04 | Yuba | Planter sous l'orage ? Tu es fou, mon frère ! | rire |
+| 01 | 🎙 Narrateur | **Yella yiwen n tikkelt, sin n watmaten, Yuba d Idir. Yiwen useggas, ageffur ur d-yeɣli ara. Syin, yusa-d waḍu d lḥemla, ddmen kullec.**<br>*Il était une fois deux frères, Yuba et Idir. Une année, la pluie n'est pas venue, puis l'orage a tout emporté.* |  |
+| 02 | 🎙 Narrateur | **Yuba yeqqim ɣer yiri n webrid, yenna : « D ttexṭiya n igenni, n ddula, n zzher. Imeṛkantiyen sɛan kullec, nekni ulac. »**<br>*Yuba s'est assis au bord de la route : « C'est la faute du ciel, de l'État, de la chance. Les riches ont tout, nous rien. »* | on voit Yuba parler, colere, tremble |
+| 03 | 🎙 Narrateur | **Idir yenna-yas : « Igenni ur iyi-isell ara. Maca tamurt, nettat, ad iyi-d-terr awal. » Syin, iṛuḥ s tcekkart-is n zzerriɛa.**<br>*Idir a dit : « Le ciel ne m'écoute pas. Mais la terre, elle, me répond. » Et il est parti avec son sac de graines.* | on voit Idir parler, neutre |
+| 04 | 🎙 Narrateur | **Yuba yeḍsa fell-as, yenna-yas : « Ad tezzuḍ tura, deg ugeffur-agi ? Tehbeleḍ, a gma ! »**<br>*Planter sous l'orage ? Tu es fou, mon frère !* | on voit Yuba parler, rire |
 
 **Scène 2 — l'oliveraie**
 
 | N° | Qui | Réplique (sens) | Jeu |
 |---|---|---|---|
-| 05 | 🎙 Narrateur | Chaque matin, Idir plantait un olivier. Un seul. Les gens riaient : « Il faut vingt ans pour qu'un olivier donne ! » |  |
-| 06 | 🎙 Narrateur | Idir répondait : « Alors il fallait commencer il y a vingt ans. Le deuxième meilleur moment, c'est aujourd'hui. » | on voit Idir parler, content |
+| 05 | 🎙 Narrateur | **Yal taṣebḥit, Idir yettazu yiwet n tzemmurt. Yiwet kan. Imdanen ttaḍsan fell-as : « Tazemmurt tebɣa ɛecrin n yiseggasen akken ad d-tefk ! »**<br>*Chaque matin, Idir plantait un olivier. Un seul. Les gens riaient : « Il faut vingt ans pour qu'un olivier donne ! »* |  |
+| 06 | 🎙 Narrateur | **Idir yettarra-yasen : « Ihi, ilaq ad nebdu ɛecrin n yiseggasen aya. Ma ur nebdi ara, akud yelhan d ass-a. »**<br>*Idir répondait : « Alors il fallait commencer il y a vingt ans. Le deuxième meilleur moment, c'est aujourd'hui. »* | on voit Idir parler, content |
 
 **Scène 3 — la terrasse — au soleil**
 
 | N° | Qui | Réplique (sens) | Jeu |
 |---|---|---|---|
-| 07 | 🎙 Narrateur | Dix ans ont passé. L'orage est revenu plusieurs fois. Mais les oliviers d'Idir, eux, ont donné de l'huile, et l'huile a donné de l'argent. |  |
-| 08 | Yuba | Tu as eu de la chance, toi… | triste |
-| 09 | Idir | La chance, c'est d'avoir planté quand tu t'asseyais. Viens, il y a encore de la place dans le champ. | content, gros plan |
-| 10 | 🎙 Narrateur | Le pauvre attend que l'orage s'arrête. Celui qui réussit plante pendant l'orage. |  |
+| 07 | 🎙 Narrateur | **Ɛeddan ɛecra n yiseggasen. Aḍu d ugeffur uɣalen-d aṭas n tikkal. Maca tizemrin n Idir fkant-d zzit, zzit tefka-d idrimen.**<br>*Dix ans ont passé. L'orage est revenu plusieurs fois. Mais les oliviers d'Idir, eux, ont donné de l'huile, et l'huile a donné de l'argent.* |  |
+| 08 | 🎙 Narrateur | **Yuba, s leḥzen, yenna-yas : « Kečč, tesɛiḍ zzher… »**<br>*Tu as eu de la chance, toi…* | on voit Yuba parler, triste |
+| 09 | 🎙 Narrateur | **Idir yerra-yas : « Zzher, d nekk i yezzan mi tellid teqqimeḍ. Ddu-d, mazal amkan deg tferka. »**<br>*La chance, c'est d'avoir planté quand tu t'asseyais. Viens, il y a encore de la place dans le champ.* | on voit Idir parler, content, gros plan |
+| 10 | 🎙 Narrateur | **Ameɣbun yettraju ad iḥbes waḍu. Win yessawḍen, yettazu deg waḍu.**<br>*Le pauvre attend que l'orage s'arrête. Celui qui réussit plante pendant l'orage.* |  |
 
 **Texte pour la publication :**
 
@@ -339,32 +339,32 @@ modifie les histoires là-bas, pas ici.
 
 | N° | Qui | Réplique (sens) | Jeu |
 |---|---|---|---|
-| 01 | 🎙 Narrateur | Avant de partir, Jeddi a appelé ses deux petits-fils devant son oliveraie. |  |
-| 02 | Jeddi | Ces arbres ont nourri ton père et ton grand-père. La moitié est à toi, Yuba. La moitié est à toi, Idir. Prenez-en soin. |  |
+| 01 | 🎙 Narrateur | **Send ad yemmet, Jeddi yessawel-d i sin n warraw n mmi-s, ɣer tferka-s n tzemrin.**<br>*Avant de partir, Jeddi a appelé ses deux petits-fils devant son oliveraie.* |  |
+| 02 | 🎙 Narrateur | **Yenna-yasen : « Tizemrin-agi ssečent baba-twen d jeddi-twen. Azgen inek a Yuba, azgen inek a Idir. Ḥadret-tent. »**<br>*Ces arbres ont nourri ton père et ton grand-père. La moitié est à toi, Yuba. La moitié est à toi, Idir. Prenez-en soin.* | on voit Jeddi parler |
 
 **Scène 2 — le village**
 
 | N° | Qui | Réplique (sens) | Jeu |
 |---|---|---|---|
-| 03 | 🎙 Narrateur | Yuba a vendu ses arbres tout de suite. Une belle voiture, un nouveau téléphone, des fêtes : tout le village le regardait. | on voit Yuba parler, rire, saute |
-| 04 | Idir | Mon frère, la voiture ne te donnera pas d'olives. | surpris |
-| 05 | Yuba | Et tes arbres, ils roulent à 200 à l'heure ? | malin |
+| 03 | 🎙 Narrateur | **Yuba yenza tizemrin-is din din. Yuɣ takeṛṛust tacbeḥant, tilifun ajdid, yal ass d tameɣra. Taddart meṛṛa tettwali-t.**<br>*Yuba a vendu ses arbres tout de suite. Une belle voiture, un nouveau téléphone, des fêtes : tout le village le regardait.* | on voit Yuba parler, rire, saute |
+| 04 | 🎙 Narrateur | **Idir yenna-yas : « A gma, takeṛṛust ur ak-d-tettak ara azemmur. »**<br>*Mon frère, la voiture ne te donnera pas d'olives.* | on voit Idir parler, surpris |
+| 05 | 🎙 Narrateur | **Yuba yeḍsa, yerra-yas : « Ma d tizemrin-ik, ttazzalent s miyatayen ? »**<br>*Et tes arbres, ils roulent à 200 à l'heure ?* | on voit Yuba parler, malin |
 
 **Scène 3 — l'oliveraie**
 
 | N° | Qui | Réplique (sens) | Jeu |
 |---|---|---|---|
-| 06 | 🎙 Narrateur | Idir, lui, a gardé ses arbres. Il a taillé, arrosé, et à la cueillette il a appelé à la tiwizi : les voisins sont venus l'aider, comme il les aidait. |  |
-| 07 | Dda Rabah | Aujourd'hui chez toi, demain chez moi ! C'est comme ça que nos anciens ont tenu. | rire |
+| 06 | 🎙 Narrateur | **Ma d Idir, yeǧǧa tizemrin-is. Yekkes-asent, yessew-itent. Mi d-yewweḍ lawan n tmegra, yessawel i twizi : iǧiran usan-d ɛawnen-t, akken i ten-iɛawen netta.**<br>*Idir, lui, a gardé ses arbres. Il a taillé, arrosé, et à la cueillette il a appelé à la tiwizi : les voisins sont venus l'aider, comme il les aidait.* |  |
+| 07 | 🎙 Narrateur | **Dda Rabah yenna s lferḥ : « Ass-a ɣur-k, azekka ɣur-i ! Akka i ttidiren imezwura-nneɣ. »**<br>*Aujourd'hui chez toi, demain chez moi ! C'est comme ça que nos anciens ont tenu.* | on voit Dda Rabah parler, rire |
 
 **Scène 4 — la route sèche**
 
 | N° | Qui | Réplique (sens) | Jeu |
 |---|---|---|---|
-| 08 | 🎙 Narrateur | Cinq ans plus tard, la voiture de Yuba était en panne et vendue pour presque rien. Le téléphone, cassé. Et les amis des fêtes, partis. | on voit Yuba parler, pleure |
-| 09 | 🎙 Narrateur | Les arbres d'Idir, eux, donnaient de l'huile chaque hiver. Ils ne coûtaient rien : ils rapportaient. | on voit Idir parler, content |
-| 10 | Idir | Viens, frère. On va replanter ta moitié, ensemble. | content, gros plan |
-| 11 | 🎙 Narrateur | Ce qui brille te coûte de l'argent. Ce qui pousse t'en rapporte. Achète d'abord ce qui pousse. |  |
+| 08 | 🎙 Narrateur | **Xemsa n yiseggasen umbeɛd, takeṛṛust n Yuba teḥbes, yenza-tt s wacemma. Tilifun yerreẓ. Imdukal n tmeɣriwin, ruḥen.**<br>*Cinq ans plus tard, la voiture de Yuba était en panne et vendue pour presque rien. Le téléphone, cassé. Et les amis des fêtes, partis.* | on voit Yuba parler, pleure |
+| 09 | 🎙 Narrateur | **Ma d tizemrin n Idir, ttakent-d zzit yal tagrest. Ur ttaɣent acemma : ttawint-d.**<br>*Les arbres d'Idir, eux, donnaient de l'huile chaque hiver. Ils ne coûtaient rien : ils rapportaient.* | on voit Idir parler, content |
+| 10 | 🎙 Narrateur | **Idir yenna-yas : « Ddu-d a gma. Ad nɛawed ad nezzu azgen-ik, nekk yid-k. »**<br>*Viens, frère. On va replanter ta moitié, ensemble.* | on voit Idir parler, content, gros plan |
+| 11 | 🎙 Narrateur | **Ayen icecɛen yettawi-yak idrimen. Ayen yettimɣuren yettak-ak-d idrimen. Aɣ qbel ayen yettimɣuren.**<br>*Ce qui brille te coûte de l'argent. Ce qui pousse t'en rapporte. Achète d'abord ce qui pousse.* |  |
 
 **Texte pour la publication :**
 
@@ -388,26 +388,26 @@ modifie les histoires là-bas, pas ici.
 
 | N° | Qui | Réplique (sens) | Jeu |
 |---|---|---|---|
-| 01 | 🎙 Narrateur | Chaque jour, Setti donnait deux pièces au petit Amayas. |  |
-| 02 | 🎙 Narrateur | Amayas courait acheter un sandwich avec les deux. Tout, tout de suite. | on voit Amayas parler, rire |
-| 03 | 🎙 Narrateur | Setti, elle, avait aussi deux pièces par jour. Elle en dépensait une… et elle cachait l'autre dans sa cruche. | on voit Setti parler, malin |
-| 04 | Amayas | Setti, à quoi ça sert, une pièce ? On ne peut rien acheter avec une pièce ! | surpris |
-| 05 | Setti | Aujourd'hui, rien. Attends un peu, mon fils. | content |
+| 01 | 🎙 Narrateur | **Yal ass, Setti tettak sin n yisurdiyen i Amayas amecṭuḥ.**<br>*Chaque jour, Setti donnait deux pièces au petit Amayas.* |  |
+| 02 | 🎙 Narrateur | **Amayas yettazzal ad d-yaɣ asandwic s yisurdiyen-nni s sin. Kullec, din din.**<br>*Amayas courait acheter un sandwich avec les deux. Tout, tout de suite.* | on voit Amayas parler, rire |
+| 03 | 🎙 Narrateur | **Ma d Setti, nettat daɣen tesɛa sin n yisurdiyen yal ass. Tṣerref yiwen… tettffer wayeḍ deg tbuqalt-is.**<br>*Setti, elle, avait aussi deux pièces par jour. Elle en dépensait une… et elle cachait l'autre dans sa cruche.* | on voit Setti parler, malin |
+| 04 | 🎙 Narrateur | **Amayas yesteqsa-tt : « A Setti, acu i d-yettak yiwen usurdi ? Ur d-tettaɣeḍ acemma s yiwen usurdi ! »**<br>*Setti, à quoi ça sert, une pièce ? On ne peut rien acheter avec une pièce !* | on voit Amayas parler, surpris |
+| 05 | 🎙 Narrateur | **Setti terra-yas : « Ass-a, ulac. Ṣber cwiṭ, a mmi. »**<br>*Aujourd'hui, rien. Attends un peu, mon fils.* | on voit Setti parler, content |
 
 **Scène 2 — la maison**
 
 | N° | Qui | Réplique (sens) | Jeu |
 |---|---|---|---|
-| 06 | 🎙 Narrateur | Les mois ont passé. Les sandwichs d'Amayas ont disparu dans son ventre. Les pièces de Setti, elles, sont restées. |  |
+| 06 | 🎙 Narrateur | **Ɛeddan wagguren. Isandwicen n Amayas ruḥen deg uɛebbuḍ-is. Isurdiyen n Setti, nutni, qqimen.**<br>*Les mois ont passé. Les sandwichs d'Amayas ont disparu dans son ventre. Les pièces de Setti, elles, sont restées.* |  |
 
 **Scène 3 — la maison**
 
 | N° | Qui | Réplique (sens) | Jeu |
 |---|---|---|---|
-| 07 | 🎙 Narrateur | Un jour, le cartable d'Amayas s'est déchiré. Il fallait en acheter un nouveau. Il n'avait rien. | on voit Amayas parler, pleure |
-| 08 | Setti | Tu te souviens de mes pièces « qui ne servent à rien » ? | malin |
-| 09 | Amayas | Setti ! Tu es riche ! | choque, saute, gros plan |
-| 10 | 🎙 Narrateur | On ne devient pas riche avec ce qu'on gagne. On devient riche avec ce qu'on garde. Garde une pièce chaque jour, avant de dépenser les autres. |  |
+| 07 | 🎙 Narrateur | **Yiwen wass, tacekkart n Amayas tettucerreg. Ilaq ad d-yaɣ tajdidt. Ur yesɛi acemma.**<br>*Un jour, le cartable d'Amayas s'est déchiré. Il fallait en acheter un nouveau. Il n'avait rien.* | on voit Amayas parler, pleure |
+| 08 | 🎙 Narrateur | **Setti tenna-yas s tḥila : « Tecfiḍ ɣef yisurdiyen-iw « ur d-nettak acemma » ? »**<br>*Tu te souviens de mes pièces « qui ne servent à rien » ?* | on voit Setti parler, malin |
+| 09 | 🎙 Narrateur | **Amayas yeɛǧeb, yessuɣ : « A Setti ! Kem d tameṛkantit ! »**<br>*Setti ! Tu es riche !* | on voit Amayas parler, choque, saute, gros plan |
+| 10 | 🎙 Narrateur | **Ur tettuɣaleḍ ara d ameṛkanti s wayen i trebḥeḍ. Tettuɣaleḍ d ameṛkanti s wayen i teḥrezeḍ. Ḥrez yiwen usurdi yal ass, qbel ad tṣerfeḍ wiyaḍ.**<br>*On ne devient pas riche avec ce qu'on gagne. On devient riche avec ce qu'on garde. Garde une pièce chaque jour, avant de dépenser les autres.* |  |
 
 **Texte pour la publication :**
 
