@@ -10,10 +10,15 @@ export type Look =
   | "mokrane"   // le cousin de Paris : sweat à capuche, casquette à l'envers
   | "tinhinan"  // la cousine : robe kabyle, cheveux longs
   | "amayas"    // le petit : t-shirt vert, short
-  | "rabah";    // Dda Rabah, le voisin : casquette plate, gilet, grosse moustache
+  | "rabah"     // Dda Rabah, le voisin : casquette plate, gilet, grosse moustache
+  | "idir"      // Idir, le frère travailleur : chemise beige, gilet vert
+  | "yuba";     // Yuba, l'autre frère : t-shirt rouge, bonnet
 
 /** Les décors (voir src/scenes/Decor.tsx). */
-export type Decor = "village" | "nuit" | "tajmat" | "maison" | "salon" | "bureau";
+export type Decor = "village" | "nuit" | "tajmat" | "maison" | "salon" | "bureau" | "route" | "champ" | "terrasse";
+
+/** Ambiance par-dessus le décor : orage (nuages, éclairs, pluie) ou soleil doré. */
+export type Ambiance = "orage" | "soleil";
 
 export type Visage =
   | "neutre" | "pleure" | "content" | "rire" | "colere" | "triste" | "surpris" | "choque" | "malin" | "gene" | "fatigue";
@@ -23,7 +28,7 @@ export type Pose =
   | "telephone" | "tient" | "bras-croises" | "facepalm" | "mange";
 
 /** Objets tenus dans la main. */
-export type Objet = "telephone" | "valise" | "huile" | "assiette" | "louche" | "sandwich";
+export type Objet = "telephone" | "valise" | "huile" | "assiette" | "louche" | "sandwich" | "sac" | "the";
 
 export type Etat = {
   visage?: Visage;
@@ -39,8 +44,10 @@ export type Personnage = {
 };
 
 export type Replique = Etat & {
-  /** Qui parle. */
+  /** Qui parle. "narrateur" = ta voix off, aucun personnage ne parle. */
   qui: string;
+  /** Avec le narrateur : ce personnage bouge les lèvres (quand le narrateur le cite). */
+  parle?: string;
   /** Ce que le personnage dit, en français : le sens de la réplique, pour ta voix en kabyle. */
   fr: string;
   /** Réactions des autres pendant la réplique, ex. { setti: { visage: "colere" } }. */
@@ -67,6 +74,13 @@ export type Scene = {
   cadre?: "large" | "serre";
   /** Forcer le sens du regard : 1 = vers la droite, -1 = vers la gauche. */
   regard?: Record<string, 1 | -1>;
+  ambiance?: Ambiance;
+  /** Vêtements usés et rapiécés. */
+  uses?: string[];
+  /** Fumée de colère au-dessus de la tête. */
+  fumee?: string[];
+  /** Un tas de pièces d'or à côté du personnage (1 = petit, 3 = gros). */
+  pieces?: Record<string, number>;
   repliques: Replique[];
 };
 
@@ -80,6 +94,10 @@ export type Histoire = {
   accroche?: string;
   personnages: Record<string, Personnage>;
   scenes: Scene[];
+  /** Le proverbe kabyle de l'histoire (pour les récits). */
+  proverbe?: { kab: string; fr: string };
+  /** Texte à copier sous la publication (Instagram, YouTube, Facebook). */
+  publication?: string;
 };
 
 /** Écrit par `npm run voix` dans public/voix/<id>/_rendu/voix.json. */

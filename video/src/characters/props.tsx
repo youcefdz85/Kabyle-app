@@ -47,6 +47,23 @@ export const Prop: React.FC<{ objet: Objet; at: [number, number]; flip: 1 | -1 }
       </g>
     )}
     {objet === "sandwich" && <Sandwich />}
+    {objet === "sac" && (
+      <g>
+        <path d="M-10,-6 Q0,-24 10,-6" fill="none" stroke={INK} strokeWidth={8} />
+        <path d="M-60,10 Q-80,80 -64,150 Q0,170 64,150 Q80,80 60,10 Q0,-10 -60,10 Z" fill="#c9a66b" {...s} />
+        <path d="M-40,14 Q0,30 40,14" fill="none" stroke="#8a6a3a" strokeWidth={6} />
+        {[[-24, 70], [8, 90], [30, 60], [-10, 120], [22, 125]].map(([x, y], i) => (
+          <ellipse key={i} cx={x} cy={y} rx={9} ry={12} fill="#4e5a2a" stroke={INK} strokeWidth={2.5} />
+        ))}
+      </g>
+    )}
+    {objet === "the" && (
+      <g transform="translate(0,-30)">
+        <path d="M-16,-30 L16,-30 L12,30 L-12,30 Z" fill="#f6d7a0" fillOpacity={0.85} {...s} strokeWidth={4} />
+        <path d="M-13,-10 L13,-10 L11,28 L-11,28 Z" fill="#b5651d" />
+        <path d="M-6,-44 q6,-10 0,-20 M8,-44 q6,-10 0,-20" stroke="#cfcfcf" strokeWidth={4} fill="none" strokeLinecap="round" />
+      </g>
+    )}
     {objet === "louche" && (
       <g>
         <line x1={0} y1={0} x2={0} y2={-120} stroke="#8a6a3a" strokeWidth={10} strokeLinecap="round" />

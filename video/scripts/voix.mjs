@@ -60,7 +60,7 @@ for (const h of list) {
       const src = files.find((f) => f.replace(/\.[^.]+$/, "").replace(/^0+/, "") === String(n));
       if (!src) {
         lignes.push(null);
-        console.log(`  ${num}  ✗ manque   ${h.personnages[r.qui].nom} : ${r.fr}`);
+        console.log(`  ${num}  ✗ manque   ${(h.personnages[r.qui]?.nom ?? "Narrateur")} : ${r.fr}`);
         continue;
       }
       const wav = join(out, `${num}.wav`);
@@ -69,7 +69,7 @@ for (const h of list) {
         "-ac", "1", "-ar", "48000", "-c:a", "pcm_s16le", wav]);
       const d = Math.round(duree(wav) * 1000) / 1000;
       lignes.push({ fichier: `voix/${h.id}/_rendu/${num}.wav`, duree: d, bouche: bouche(wav) });
-      console.log(`  ${num}  ✓ ${d.toFixed(1).padStart(4)} s  ${h.personnages[r.qui].nom}`);
+      console.log(`  ${num}  ✓ ${d.toFixed(1).padStart(4)} s  ${(h.personnages[r.qui]?.nom ?? "Narrateur")}`);
     }
   }
   writeFileSync(join(out, "voix.json"), JSON.stringify({ fps: FPS, lignes }));

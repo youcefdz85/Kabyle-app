@@ -8,6 +8,9 @@ import { lesOlives } from "./les-olives.ts";
 import { leMariage } from "./le-mariage.ts";
 import { leBancDeTajmat } from "./le-banc-de-tajmat.ts";
 import { lAppelDeYemma } from "./l-appel-de-yemma.ts";
+import { sousLOrage } from "./sous-l-orage.ts";
+import { lesDeuxFreres } from "./les-deux-freres.ts";
+import { goutteAGoutte } from "./goutte-a-goutte.ts";
 
 // Chaque histoire de cette liste devient un short (1080×1920) dans Remotion Studio.
 export const histoires: Histoire[] = [
@@ -20,4 +23,7 @@ export const histoires: Histoire[] = [
   leMariage,
   leBancDeTajmat,
   lAppelDeYemma,
+  sousLOrage,
+  lesDeuxFreres,
+  goutteAGoutte,
 ];

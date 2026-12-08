@@ -50,7 +50,8 @@ export function buildTimeline(h: Histoire, voix: Voix | null): Timeline {
       const talk = Math.ceil((voice ? voice.duree : guess(line)) * FPS);
       const frames = talk + Math.round((line.pause ?? 0.3) * FPS);
       const after = { ...state };
-      after[line.qui] = apply(state[line.qui], line);
+      const actor = line.parle ?? line.qui;
+      if (after[actor]) after[actor] = apply(state[actor], line);
       for (const [id, e] of Object.entries(line.reactions ?? {})) if (after[id]) after[id] = apply(after[id], e);
       beats.push({ n, scene: s, line, start: t, talk, frames, voice, before: state, after });
       state = after;

@@ -372,8 +372,129 @@ function Bureau() {
   );
 }
 
+/** Route sèche et craquelée qui part vers l'horizon : le chemin de la misère. */
+function Route() {
+  return (
+    <g>
+      <Sky night={false} />
+      <path d="M-20,900 L160,760 L300,840 L470,720 L640,830 L820,740 L1100,860 L1100,1000 L-20,1000 Z" fill="#a89a86" {...o(5)} />
+      <rect x={-10} y={960} width={1100} height={970} fill="#c9a877" {...o(5)} />
+      {/* Route en perspective */}
+      <path d="M480,960 L600,960 L1000,1930 L80,1930 Z" fill="#5d5a57" {...o(5)} />
+      {[0, 1, 2, 3, 4].map((i) => {
+        const y = 1000 + i * i * 45 + i * 60;
+        const h = 30 + i * 22;
+        const w = 8 + i * 6;
+        return <rect key={i} x={540 - w / 2} y={y} width={w} height={h} fill="#e7c14a" />;
+      })}
+      {/* Fissures */}
+      {[[200, 1300], [860, 1450], [300, 1750], [760, 1800], [120, 1550], [940, 1200]].map(([x, y], i) => (
+        <path key={i} d={`M${x},${y} l30,20 l-10,30 l40,16 M${x + 30},${y + 20} l36,-8`} fill="none" stroke="#7d6243" strokeWidth={4} />
+      ))}
+      {/* Arbre mort et rochers */}
+      <path d="M140,1080 L150,860 L100,780 M150,900 L210,820 L250,800 M150,940 L90,900" fill="none" stroke="#5b4636" strokeWidth={16} strokeLinecap="round" />
+      {[[880, 1060, 110], [990, 1100, 80], [60, 1160, 90]].map(([x, y, r], i) => (
+        <ellipse key={i} cx={x} cy={y} rx={r} ry={r * 0.6} fill="#8d8173" {...o(5)} />
+      ))}
+      <path d="M700,1700 q20,-12 40,0 q-6,16 -20,14 Z M260,1400 q14,-10 30,0" fill="#e8dfcf" {...o(3)} />
+    </g>
+  );
+}
+
+/** Oliveraie en terrasses, avec la ferme : le chemin de celui qui plante. */
+function Champ() {
+  return (
+    <g>
+      <Sky night={false} />
+      <Mountains night={false} y={700} />
+      <path d="M-20,980 Q300,880 560,940 Q820,880 1100,930 L1100,1940 L-20,1940 Z" fill="#9cc25e" {...o(5)} />
+      {/* Ferme */}
+      <House night={false} x={840} y={1010} s={1.4} />
+      {/* Terrasses */}
+      {[1110, 1290].map((y) => (
+        <path key={y} d={`M-20,${y} Q540,${y - 40} 1100,${y}`} fill="none" stroke="#7f9e45" strokeWidth={10} />
+      ))}
+      {[[90, 1080, 0.8], [300, 1060, 0.85], [520, 1070, 0.8], [180, 1260, 1], [430, 1250, 1.05], [980, 1270, 0.95]].map(([x, y, s], i) => (
+        <OliveTree key={i} night={false} x={x} y={y} s={s} />
+      ))}
+      {/* Muret */}
+      {Array.from({ length: 12 }, (_, i) => (
+        <rect key={i} x={-20 + i * 95} y={1440 + (i % 2) * 6} width={92} height={44} rx={14} fill="#b9ad98" {...o(4)} />
+      ))}
+      <rect x={-10} y={1480} width={1100} height={460} fill="#b08a55" {...o(5)} />
+      {[[100, 1600], [400, 1700], [800, 1620], [950, 1800], [250, 1850]].map(([x, y], i) => (
+        <path key={i} transform={`translate(${x},${y})`} d="M-20,0 L-14,-30 L-6,0 L2,-40 L8,0 L16,-26 L22,0" fill="none" stroke="#4b8a3a" strokeWidth={5} />
+      ))}
+    </g>
+  );
+}
+
+/** Terrasse ensoleillée d'une maison en pierre, fleurs et vue sur la vallée : la récompense. */
+function Terrasse() {
+  return (
+    <g>
+      <Sky night={false} />
+      <Mountains night={false} y={760} />
+      <path d="M-20,1000 Q300,920 600,980 Q860,920 1100,960 L1100,1300 L-20,1300 Z" fill="#8fb55a" {...o(5)} />
+      <House night={false} x={760} y={1040} s={0.7} />
+      <House night={false} x={900} y={1060} s={0.6} />
+      {/* Mur de pierre de la maison */}
+      <rect x={-20} y={300} width={360} height={1300} fill="#c9b48e" {...o(6)} />
+      {Array.from({ length: 22 }, (_, r) =>
+        Array.from({ length: 3 - (r % 2) }, (_, c) => (
+          <rect key={`${r}-${c}`} x={-20 + c * 130 + (r % 2) * 60} y={310 + r * 58} width={118} height={50} rx={10} fill="none" stroke="#a8916a" strokeWidth={4} />
+        )),
+      )}
+      <rect x={60} y={720} width={200} height={260} fill="#5c86a8" {...o(6)} />
+      <line x1={160} y1={720} x2={160} y2={980} stroke="#6b4626" strokeWidth={12} />
+      {/* Treille de vigne */}
+      <path d="M330,300 L1100,300" stroke="#6b4626" strokeWidth={18} />
+      {Array.from({ length: 12 }, (_, i) => (
+        <circle key={i} cx={360 + i * 64} cy={310 + (i % 3) * 14} r={44} fill={i % 2 ? "#6c9440" : "#5a7d34"} {...o(4)} />
+      ))}
+      {/* Balustrade et plancher */}
+      <rect x={330} y={1240} width={790} height={20} fill="#8a5a33" {...o(4)} />
+      {Array.from({ length: 13 }, (_, i) => (
+        <rect key={i} x={350 + i * 60} y={1260} width={16} height={180} fill="#8a5a33" {...o(3)} />
+      ))}
+      <rect x={-10} y={1440} width={1100} height={500} fill="#b07a45" {...o(5)} />
+      {Array.from({ length: 6 }, (_, i) => (
+        <line key={i} x1={0} y1={1480 + i * 80} x2={1080} y2={1480 + i * 80} stroke="#8f5f33" strokeWidth={4} />
+      ))}
+      {/* Pots de fleurs */}
+      {[[400, 1440], [1010, 1440]].map(([x, y], i) => (
+        <g key={i} transform={`translate(${x},${y})`}>
+          <path d="M-46,-90 L46,-90 L34,0 L-34,0 Z" fill="#c9773f" {...o(4)} />
+          {[-30, 0, 30].map((fx) => (
+            <g key={fx}>
+              <line x1={fx} y1={-90} x2={fx * 1.2} y2={-150} stroke="#3f7a32" strokeWidth={6} />
+              <circle cx={fx * 1.2} cy={-158} r={16} fill={i ? k.red : k.yellow} {...o(3)} />
+            </g>
+          ))}
+        </g>
+      ))}
+    </g>
+  );
+}
+
 /** Ce qui passe devant les personnages (le bureau de Mokrane). */
 export const Foreground: React.FC<{ name: DecorName }> = ({ name }) => {
+  if (name === "terrasse")
+    return (
+      <g transform="translate(170,1560)">
+        {/* Table basse avec la théière et les verres */}
+        <rect x={-150} y={-24} width={300} height={30} rx={8} fill="#8a5a33" {...o(5)} />
+        <rect x={-130} y={6} width={20} height={70} fill="#6e4520" {...o(4)} />
+        <rect x={110} y={6} width={20} height={70} fill="#6e4520" {...o(4)} />
+        <ellipse cx={0} cy={-30} rx={110} ry={14} fill="#d7dde3" {...o(4)} />
+        <path d="M-30,-40 Q-40,-100 0,-104 Q40,-100 30,-40 Z" fill="#c0c7cf" {...o(4)} />
+        <path d="M30,-80 Q70,-90 74,-60" fill="none" stroke={INK} strokeWidth={8} />
+        <circle cx={0} cy={-108} r={8} fill="#c0c7cf" {...o(3)} />
+        {[-80, 70].map((x) => (
+          <path key={x} d={`M${x - 12},-70 L${x + 12},-70 L${x + 9},-34 L${x - 9},-34 Z`} fill="#b5651d" {...o(3)} />
+        ))}
+      </g>
+    );
   if (name !== "bureau") return null;
   return (
     <g>
@@ -408,5 +529,8 @@ export const Decor: React.FC<{ name: DecorName }> = ({ name }) => {
   if (name === "tajmat") return <Tajmat night={false} />;
   if (name === "salon") return <Salon />;
   if (name === "bureau") return <Bureau />;
+  if (name === "route") return <Route />;
+  if (name === "champ") return <Champ />;
+  if (name === "terrasse") return <Terrasse />;
   return <Village night={name === "nuit"} />;
 };

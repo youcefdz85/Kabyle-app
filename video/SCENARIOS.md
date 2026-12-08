@@ -281,3 +281,136 @@ modifie les histoires là-bas, pas ici.
 | N° | Qui | Réplique (sens) | Jeu |
 |---|---|---|---|
 | 11 | Yemma | UN SANDWICH ?! | pleure, tremble, gros plan |
+
+---
+
+## Sous l'orage
+
+*Deux frères, le même orage. L'un se plaint, l'autre sème. Dix ans plus tard…*
+
+- Dossier des voix : `public/voix/sous-l-orage/`
+- Personnages : Yuba, Idir
+- Idée de titre pour la publication : « Pourquoi certains restent pauvres toute leur vie ? »
+- Proverbe : **Win yebɣan ad yečč tament, ad yeṣber i tuqqsa n tzizwa.** — « Celui qui veut manger du miel doit supporter les piqûres des abeilles. » *(à vérifier ou remplacer par le tien)*
+
+**Scène 1 — la route sèche — sous l'orage**
+
+| N° | Qui | Réplique (sens) | Jeu |
+|---|---|---|---|
+| 01 | 🎙 Narrateur | Il était une fois deux frères, Yuba et Idir. Une année, la pluie n'est pas venue, puis l'orage a tout emporté. |  |
+| 02 | 🎙 Narrateur | Yuba s'est assis au bord de la route : « C'est la faute du ciel, de l'État, de la chance. Les riches ont tout, nous rien. » | on voit Yuba parler, colere, tremble |
+| 03 | 🎙 Narrateur | Idir a dit : « Le ciel ne m'écoute pas. Mais la terre, elle, me répond. » Et il est parti avec son sac de graines. | on voit Idir parler, neutre |
+| 04 | Yuba | Planter sous l'orage ? Tu es fou, mon frère ! | rire |
+
+**Scène 2 — l'oliveraie**
+
+| N° | Qui | Réplique (sens) | Jeu |
+|---|---|---|---|
+| 05 | 🎙 Narrateur | Chaque matin, Idir plantait un olivier. Un seul. Les gens riaient : « Il faut vingt ans pour qu'un olivier donne ! » |  |
+| 06 | 🎙 Narrateur | Idir répondait : « Alors il fallait commencer il y a vingt ans. Le deuxième meilleur moment, c'est aujourd'hui. » | on voit Idir parler, content |
+
+**Scène 3 — la terrasse — au soleil**
+
+| N° | Qui | Réplique (sens) | Jeu |
+|---|---|---|---|
+| 07 | 🎙 Narrateur | Dix ans ont passé. L'orage est revenu plusieurs fois. Mais les oliviers d'Idir, eux, ont donné de l'huile, et l'huile a donné de l'argent. |  |
+| 08 | Yuba | Tu as eu de la chance, toi… | triste |
+| 09 | Idir | La chance, c'est d'avoir planté quand tu t'asseyais. Viens, il y a encore de la place dans le champ. | content, gros plan |
+| 10 | 🎙 Narrateur | Le pauvre attend que l'orage s'arrête. Celui qui réussit plante pendant l'orage. |  |
+
+**Texte pour la publication :**
+
+> Le même orage tombe sur tout le monde. La différence, c'est ce qu'on fait pendant qu'il tombe. 🌧️➡️☀️
+> Et toi, tu es Yuba ou Idir ? Dis-le en commentaire 👇
+> #kabyle #taqbaylit #thamurth #proverbekabyle #motivation #reussir #shorts #reels
+
+---
+
+## Les deux frères et l'oliveraie
+
+*Jeddi laisse une oliveraie à ses deux petits-fils. L'un la vend pour briller, l'autre la fait grandir.*
+
+- Dossier des voix : `public/voix/les-deux-freres/`
+- Personnages : Jeddi, Yuba, Idir, Dda Rabah
+- Idée de titre pour la publication : « Ce que les riches savent et que les pauvres ignorent… »
+- Proverbe : **Afus yiwen ur yezmir ad yeṣfeq.** — « Une seule main ne peut pas applaudir. » *(à vérifier ou remplacer par le tien)*
+
+**Scène 1 — l'oliveraie**
+
+| N° | Qui | Réplique (sens) | Jeu |
+|---|---|---|---|
+| 01 | 🎙 Narrateur | Avant de partir, Jeddi a appelé ses deux petits-fils devant son oliveraie. |  |
+| 02 | Jeddi | Ces arbres ont nourri ton père et ton grand-père. La moitié est à toi, Yuba. La moitié est à toi, Idir. Prenez-en soin. |  |
+
+**Scène 2 — le village**
+
+| N° | Qui | Réplique (sens) | Jeu |
+|---|---|---|---|
+| 03 | 🎙 Narrateur | Yuba a vendu ses arbres tout de suite. Une belle voiture, un nouveau téléphone, des fêtes : tout le village le regardait. | on voit Yuba parler, rire, saute |
+| 04 | Idir | Mon frère, la voiture ne te donnera pas d'olives. | surpris |
+| 05 | Yuba | Et tes arbres, ils roulent à 200 à l'heure ? | malin |
+
+**Scène 3 — l'oliveraie**
+
+| N° | Qui | Réplique (sens) | Jeu |
+|---|---|---|---|
+| 06 | 🎙 Narrateur | Idir, lui, a gardé ses arbres. Il a taillé, arrosé, et à la cueillette il a appelé à la tiwizi : les voisins sont venus l'aider, comme il les aidait. |  |
+| 07 | Dda Rabah | Aujourd'hui chez toi, demain chez moi ! C'est comme ça que nos anciens ont tenu. | rire |
+
+**Scène 4 — la route sèche**
+
+| N° | Qui | Réplique (sens) | Jeu |
+|---|---|---|---|
+| 08 | 🎙 Narrateur | Cinq ans plus tard, la voiture de Yuba était en panne et vendue pour presque rien. Le téléphone, cassé. Et les amis des fêtes, partis. | on voit Yuba parler, pleure |
+| 09 | 🎙 Narrateur | Les arbres d'Idir, eux, donnaient de l'huile chaque hiver. Ils ne coûtaient rien : ils rapportaient. | on voit Idir parler, content |
+| 10 | Idir | Viens, frère. On va replanter ta moitié, ensemble. | content, gros plan |
+| 11 | 🎙 Narrateur | Ce qui brille te coûte de l'argent. Ce qui pousse t'en rapporte. Achète d'abord ce qui pousse. |  |
+
+**Texte pour la publication :**
+
+> Le pauvre achète ce qui brille. Le riche achète ce qui rapporte. 🫒
+> Et la tiwizi, l'entraide de nos villages, reste la plus grande richesse.
+> Partage à quelqu'un qui doit voir ça 👇
+> #kabyle #taqbaylit #tiwizi #olivier #argent #richesse #shorts #reels
+
+---
+
+## Goutte à goutte
+
+*Chaque jour, Amayas mange un sandwich. Chaque jour, Setti met une pièce de côté. Un an plus tard…*
+
+- Dossier des voix : `public/voix/goutte-a-goutte/`
+- Personnages : Setti, Amayas
+- Idée de titre pour la publication : « Tu n'as pas besoin d'être riche pour économiser. »
+- Proverbe : **Tiqit tiqit, ad teččar tbuqalt.** — « Goutte après goutte, la cruche se remplit. » *(à vérifier ou remplacer par le tien)*
+
+**Scène 1 — la maison**
+
+| N° | Qui | Réplique (sens) | Jeu |
+|---|---|---|---|
+| 01 | 🎙 Narrateur | Chaque jour, Setti donnait deux pièces au petit Amayas. |  |
+| 02 | 🎙 Narrateur | Amayas courait acheter un sandwich avec les deux. Tout, tout de suite. | on voit Amayas parler, rire |
+| 03 | 🎙 Narrateur | Setti, elle, avait aussi deux pièces par jour. Elle en dépensait une… et elle cachait l'autre dans sa cruche. | on voit Setti parler, malin |
+| 04 | Amayas | Setti, à quoi ça sert, une pièce ? On ne peut rien acheter avec une pièce ! | surpris |
+| 05 | Setti | Aujourd'hui, rien. Attends un peu, mon fils. | content |
+
+**Scène 2 — la maison**
+
+| N° | Qui | Réplique (sens) | Jeu |
+|---|---|---|---|
+| 06 | 🎙 Narrateur | Les mois ont passé. Les sandwichs d'Amayas ont disparu dans son ventre. Les pièces de Setti, elles, sont restées. |  |
+
+**Scène 3 — la maison**
+
+| N° | Qui | Réplique (sens) | Jeu |
+|---|---|---|---|
+| 07 | 🎙 Narrateur | Un jour, le cartable d'Amayas s'est déchiré. Il fallait en acheter un nouveau. Il n'avait rien. | on voit Amayas parler, pleure |
+| 08 | Setti | Tu te souviens de mes pièces « qui ne servent à rien » ? | malin |
+| 09 | Amayas | Setti ! Tu es riche ! | choque, saute, gros plan |
+| 10 | 🎙 Narrateur | On ne devient pas riche avec ce qu'on gagne. On devient riche avec ce qu'on garde. Garde une pièce chaque jour, avant de dépenser les autres. |  |
+
+**Texte pour la publication :**
+
+> Une pièce par jour, ça ne change rien… jusqu'au jour où ça change tout. 🪙
+> Montre ça à quelqu'un qui dit « je n'ai pas assez pour économiser ».
+> #kabyle #taqbaylit #setti #epargne #argent #conseil #shorts #reels

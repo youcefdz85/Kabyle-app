@@ -74,6 +74,8 @@ const OUTFITS: Record<Look, Outfit> = {
   rabah: { kind: "shirt", top: "#f2f0ea", sleeve: "#f2f0ea", pants: "#3e4350", shoes: INK, vest: "#7a5536" },
   mokrane: { kind: "shirt", top: "#2f6db5", sleeve: "#2f6db5", pants: "#34507a", shoes: "#f5f5f5", hoodie: true },
   amayas: { kind: "shirt", top: "#3faa52", sleeve: "#3faa52", pants: "#8a8f99", shorts: true, shoes: "#e04a3a", scale: 0.78 },
+  idir: { kind: "shirt", top: "#e8dcc0", sleeve: "#e8dcc0", pants: "#5b4a3a", shoes: "#6b4423", vest: "#2f7a45" },
+  yuba: { kind: "shirt", top: "#b5452f", sleeve: "#b5452f", pants: "#3e4350", shoes: INK },
 };
 
 export const lookScale = (look: Look) => OUTFITS[look].scale ?? 1;
@@ -428,7 +430,44 @@ function Headwear({ look }: { look: Look }) {
       return (
         <path d="M-30,-804 L-22,-846 M-4,-806 L8,-852 M20,-806 L38,-846 M44,-800 L66,-834" stroke={INK} strokeWidth={8} strokeLinecap="round" />
       );
+    case "idir":
+      return (
+        <g>
+          <path d="M-118,-708 Q-124,-830 0,-828 Q118,-826 120,-710 Q96,-780 40,-786 Q-20,-800 -60,-772 Q-100,-760 -118,-708 Z" fill="#2a1d14" {...s} />
+          <path d="M-6,-652 Q24,-664 54,-652 Q62,-644 64,-636 Q40,-644 22,-642 Q2,-644 -14,-636 Q-12,-646 -6,-652 Z" fill="#2a1d14" stroke={INK} strokeWidth={3} />
+        </g>
+      );
+    case "yuba":
+      return (
+        <g>
+          {/* Bonnet */}
+          <path d="M-122,-718 Q-126,-858 0,-860 Q126,-858 122,-718 Z" fill="#6d7480" {...s} />
+          <rect x={-128} y={-742} width={256} height={40} rx={16} fill="#5b616c" {...s} />
+          <path d="M-80,-760 L-80,-830 M-40,-760 L-40,-852 M0,-760 L0,-858 M40,-760 L40,-852 M80,-760 L80,-830" stroke="#5b616c" strokeWidth={5} />
+        </g>
+      );
   }
+}
+
+/** Habits usés : pièces cousues et bords déchirés. */
+function Worn({ look, sit }: { look: Look; sit: boolean }) {
+  const o = OUTFITS[look];
+  const patch = (x: number, y: number, w: number, h: number, c: string, r = 0) => (
+    <g transform={`rotate(${r} ${x} ${y})`}>
+      <rect x={x - w / 2} y={y - h / 2} width={w} height={h} fill={c} stroke={INK} strokeWidth={4} />
+      <path d={`M${x - w / 2 + 5},${y - h / 2 + 5} h${w - 10} v${h - 10} h${-(w - 10)} Z`} fill="none" stroke="#f5f0e0" strokeWidth={2.5} strokeDasharray="6 5" />
+    </g>
+  );
+  return (
+    <g>
+      {patch(-30, -470, 40, 34, "#8c7a5b", -8)}
+      {patch(34, -370, 34, 30, "#6e6a5e", 10)}
+      {o.kind === "shirt" && !sit && <path d="M-72,-298 l12,16 l10,-14 l12,18 l10,-16 l14,14 l12,-18 l14,16 l12,-14 l14,18 l14,-20" fill="none" stroke={INK} strokeWidth={4} />}
+      {o.pants && !o.shorts && !sit && patch(46, -150, 30, 36, "#7d6a4c", 6)}
+      {o.kind !== "shirt" && !sit && patch(-60, -200, 44, 40, "#8c7a5b", 12)}
+      <path d="M40,-660 q10,6 22,0 M-50,-640 q8,4 16,0" stroke="#8a8a8a" strokeWidth={4} fill="none" />
+    </g>
+  );
 }
 
 /* ---------------------------------------------------------- Personnage */
@@ -455,10 +494,12 @@ export type StickmanProps = {
   seed?: number;
   /** Assis (sur un canapé, une chaise). */
   sit?: boolean;
+  /** Habits usés et rapiécés. */
+  worn?: boolean;
 };
 
 export const Stickman: React.FC<StickmanProps> = ({
-  look, uid, x, y, dir, frame, visage, from, pose, blend, objet, talk, jump = 0, shake = 0, seed = 0, sit = false,
+  look, uid, x, y, dir, frame, visage, from, pose, blend, objet, talk, jump = 0, shake = 0, seed = 0, sit = false, worn = false,
 }) => {
   const scale = lookScale(look);
   const blink = (frame + seed * 41) % 110 < 4;
@@ -517,6 +558,7 @@ export const Stickman: React.FC<StickmanProps> = ({
         <BehindHead look={look} />
       </g>
       <Body look={look} uid={uid} sit={sit} />
+      {worn && <Worn look={look} sit={sit} />}
       <line x1={0} y1={-575} x2={0} y2={-540} stroke={INK} strokeWidth={15} />
       <g transform={`rotate(${headTilt} 0 -560)`}>
         <circle cx={HEAD.x} cy={HEAD.y} r={HEAD.r} fill="#fff" stroke={INK} strokeWidth={LINE} />
