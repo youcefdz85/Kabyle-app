@@ -29,23 +29,23 @@ def card(content, pad=26, radius=26, alpha=238):
     out.alpha_composite(content, (30 + pad, 30 + pad)); return out
 
 def banner():
-    l1 = text("SUNDAY · JANUARY 10, 2027 · 6 PM", SAIRA, 76, NAVY)
-    l2 = text("PHILADELPHIA", SAIRA, 88, RED)
-    l3 = text("KESWICK THEATRE · 291 N KESWICK AVE, GLENSIDE, PA", MONT, 24, NAVY, tracking=3)
-    l4 = text("TICKETS ON AXS.COM", MONTB, 26, WHITE, tracking=4)
+    l1 = text("SUNDAY · JANUARY 10, 2027 · 6 PM", SAIRA, 66, NAVY)
+    l2 = text("PHILADELPHIA", SAIRA, 76, RED)
+    l3 = text("KESWICK THEATRE · 291 N KESWICK AVE, GLENSIDE, PA", MONT, 21, NAVY, tracking=3)
+    l4 = text("TICKETS ON AXS.COM", MONTB, 22, WHITE, tracking=4)
     maxw = 960
     ls = [l.resize((maxw, int(l.height * maxw / l.width)), Image.LANCZOS) if l.width > maxw else l for l in (l1, l2, l3)]
     pill = Image.new("RGBA", (l4.width + 44, l4.height + 26), (0, 0, 0, 0))
     ImageDraw.Draw(pill).rounded_rectangle((0, 0, pill.width - 1, pill.height - 1), pill.height // 2, fill=RED + (255,))
     pill.alpha_composite(l4, (22, 13))
-    gaps = [8, 12, 14]; cw = max(l.width for l in ls + [pill])
+    gaps = [6, 9, 11]; cw = max(l.width for l in ls + [pill])
     ch = sum(l.height for l in ls) + pill.height + sum(gaps)
     c = Image.new("RGBA", (cw, ch), (0, 0, 0, 0)); y = 0
     for l, g in zip(ls + [pill], gaps + [0]):
         c.alpha_composite(l, ((cw - l.width) // 2, y)); y += l.height + g
-    bc = card(c, pad=20)
+    bc = card(c, pad=16)
     full = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    y_bottom = H - 140                              # low in the frame, clear of faces
+    y_bottom = H - 60                               # below the edit's own captions (they end ~y 1580)
     full.alpha_composite(bc, ((W - bc.width) // 2, y_bottom - bc.height + 30))
     return full
 
@@ -61,7 +61,8 @@ def recolor(im):
     sh.putalpha(sh.getchannel("A").filter(ImageFilter.GaussianBlur(6)).point(lambda v: min(255, int(v * 1.8))))
     out.alpha_composite(sh); out.alpha_composite(im, (20, 20)); return out
 
-def tour_row(name, maxw=1000, maxh=120):
+def tour_row(name, maxw=1000, maxh=None):
+    maxh = maxh or int(TOP_H * 0.6)
     """The tour list re-laid out horizontally (3 dates side by side) so it stays a thin band above faces."""
     im = Image.open(os.path.join(B, name)).convert("RGBA")
     blocks = [im.crop((0, y0, im.width, y1)) for y0, y1 in ((89, 403), (495, 810), (901, 1215))]
@@ -74,7 +75,7 @@ def tour_row(name, maxw=1000, maxh=120):
 
 def logos():
     lg = Image.open(os.path.join(B, "logo_2977_zedek.png")).convert("RGBA"); lg = lg.crop(lg.getbbox())
-    hh = TOP_H - 10; lg = lg.resize((int(lg.width * hh / lg.height), hh), Image.LANCZOS)
+    hh = TOP_H - 10; lg = lg.resize((int(lg.width * hh / lg.height), hh), Image.LANCZOS)  # hh follows TOP_H
     return [(lg, 7.0), (tour_row("tour_dates.png"), 6.0), (lg, 7.0), (tour_row("tour_cities.png"), 6.0)]
 
 def ease(x): x = min(1, max(0, x)); return 1 - (1 - x) ** 3
@@ -101,7 +102,9 @@ def logo_cycle(path):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("inp"); ap.add_argument("out"); ap.add_argument("--hide-from", type=float, default=None)
+    ap.add_argument("--top-y", type=int, default=12); ap.add_argument("--top-h", type=int, default=210)
     a = ap.parse_args()
+    global TOP_H; TOP_H = a.top_h
     dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", a.inp],
                                capture_output=True, text=True).stdout)
     end = a.hide_from if a.hide_from else dur
@@ -110,7 +113,7 @@ def main():
     lmov = os.path.join(tmp, "logos.mov"); logo_cycle(lmov)
     fc = (f"[1:v]format=rgba,fade=t=in:st=0.3:d=0.6:alpha=1,fade=t=out:st={end - 0.5:.2f}:d=0.5:alpha=1[ban];"
           f"[2:v]format=rgba,fade=t=in:st=0.2:d=0.5:alpha=1,fade=t=out:st={end - 0.5:.2f}:d=0.5:alpha=1[lg];"
-          f"[0:v][ban]overlay=0:0:enable='lte(t,{end:.2f})'[v1];[v1][lg]overlay=0:12:enable='lte(t,{end:.2f})':shortest=1[v]")
+          f"[0:v][ban]overlay=0:0:enable='lte(t,{end:.2f})'[v1];[v1][lg]overlay=0:{a.top_y}:enable='lte(t,{end:.2f})':shortest=1[v]")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", a.inp, "-loop", "1", "-framerate", "30", "-t", f"{dur:.3f}", "-i", bpng,
                     "-stream_loop", "-1", "-i", lmov, "-filter_complex", fc, "-map", "[v]", "-map", "0:a?",
                     "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "copy",
