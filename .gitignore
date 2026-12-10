@@ -2,3 +2,5 @@
 # Client invoices stay local (financial documents)
 promo/zedek-mouloud-philly-2027/docs/Facture_*.pdf
 promo/zedek-mouloud-philly-2027/docs/facture_*.html
+promo/zedek-mouloud-philly-2027/docs/Invoice_*.pdf
+promo/zedek-mouloud-philly-2027/docs/invoice_*.html
