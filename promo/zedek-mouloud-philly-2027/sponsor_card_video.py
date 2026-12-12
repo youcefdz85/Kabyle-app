@@ -72,6 +72,7 @@ def end_card_frames(card_path, dur, path):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("clip"); ap.add_argument("card"); ap.add_argument("out")
     ap.add_argument("--start", type=float, default=0.9); ap.add_argument("--end-card", type=float, default=6.0)
+    ap.add_argument("--music-db", type=float, default=-22.0); ap.add_argument("--end-swell", type=float, default=0.55)
     a = ap.parse_args()
     a.out = os.path.abspath(a.out); tmp = a.out + "_tmp"; os.makedirs(tmp, exist_ok=True)
     dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", a.clip],
@@ -97,7 +98,8 @@ def main():
     mus = dec(MUSIC, 0, total + 1)[:n]
     if len(mus) < n: mus = np.pad(mus, ((0, n - len(mus)), (0, 0)))
     tt = np.arange(n) / E.SR
-    g = np.where(tt < dur - 0.5, 10 ** (-22 / 20), 10 ** (-22 / 20) + (1 - 10 ** (-22 / 20)) * np.clip((tt - (dur - 0.5)) / 1.0, 0, 1) * 0.55)
+    mb = 10 ** (a.music_db / 20)
+    g = np.where(tt < dur - 0.5, mb, mb + (1 - mb) * np.clip((tt - (dur - 0.5)) / 1.0, 0, 1) * a.end_swell)
     g *= np.clip(tt / 1.0, 0, 1) * np.clip((total - tt) / 1.5, 0, 1)
     vr = 10 ** (-14 / 20) / max(1e-6, np.sqrt(np.mean(voice ** 2)) * 3)   # rough voice level before mastering
     mix = mus * g[:, None]; mix[:len(voice)] += voice * min(vr, 4.0)
