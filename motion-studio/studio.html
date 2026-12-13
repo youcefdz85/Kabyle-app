@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tafsut Motion Studio</title>
+<meta name="claude:search" content="A style lab and library of 28 animated motion-graphics templates for AI-edited videos. Pick a colour palette, font pairing, card style and background, preview every graphic in 16:9 or 9:16, with or without a face slot, and explore random style ideas. Dark cards with an Amazigh geometric band; like a motion design kit or After Effects template gallery.">
 <link rel="stylesheet" href="engine/mg.css">
 <style>
   :root { --ui-bg:#0f0d0c; --ui-panel:#1a1614; --ui-line:#2c2622; --ui-ink:#f3ece2; --ui-mute:#9d9186; --ui-acc:#e8553a; }
@@ -72,11 +73,11 @@
 
     <h2>Save</h2>
     <div style="display:flex;flex-direction:column;gap:6px">
-      <button class="btn" id="export">Download style.json</button>
+      <button class="btn" id="export">Save style.json</button>
       <button class="btn ghost" id="copy">Copy style JSON</button>
       <button class="btn ghost" id="reset">Reset to Tafsut default</button>
     </div>
-    <p class="hint">Put the downloaded <b>style.json</b> in the motion-studio folder. The renderer uses it for every video.</p>
+    <p class="hint">Save it as <b>style.json</b> in the motion-studio folder (it is also copied, so you can paste it). The renderer uses it for every video.</p>
   </aside>
   <main>
     <div class="bar">
@@ -131,7 +132,11 @@ function buildControls() {
   $("#mark").oninput = (e) => { style.mark = e.target.value; save(); render(); };
   $("#motif").onchange = (e) => { style.motif = e.target.checked; save(); render(); };
   for (const id of ["layout", "format", "mode"]) document.querySelectorAll(`#${id} button`).forEach(b => b.onclick = () => { ui[id] = b.dataset.v; sync(); render(); });
-  $("#export").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(style, null, 2)], { type: "application/json" })); a.download = "style.json"; a.click(); };
+  $("#export").onclick = () => {
+    const txt = JSON.stringify(style, null, 2);
+    try { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([txt], { type: "application/json" })); a.download = "style.json"; a.click(); } catch (e) {}
+    navigator.clipboard.writeText(txt).then(() => toast("Copied too: paste into style.json"), () => {});
+  };
   $("#copy").onclick = () => { navigator.clipboard.writeText(JSON.stringify(style, null, 2)); toast("Style copied"); };
   $("#reset").onclick = () => { style = Object.assign({}, S.defaultStyle); save(); sync(); render(); };
   $("#shuffle").onclick = () => { exploreStyles = randomStyles(12); render(); };
