@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tafsut Motion Studio</title>
+<link rel="stylesheet" href="engine/mg.css">
+<style>
+  :root { --ui-bg:#0f0d0c; --ui-panel:#1a1614; --ui-line:#2c2622; --ui-ink:#f3ece2; --ui-mute:#9d9186; --ui-acc:#e8553a; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--ui-bg); color: var(--ui-ink); font: 14px/1.4 "DM Sans", system-ui, sans-serif; }
+  .app { display: grid; grid-template-columns: 300px 1fr; height: 100vh; }
+  aside { border-right: 1px solid var(--ui-line); overflow-y: auto; padding: 18px 16px 40px; background: var(--ui-panel); }
+  main { overflow-y: auto; padding: 18px 22px 60px; }
+  h1 { font: 800 20px/1.1 "Bricolage Grotesque", sans-serif; margin: 0 0 4px; display: flex; gap: 8px; align-items: center; }
+  h1 svg { width: 22px; height: 22px; }
+  .tag { color: var(--ui-mute); font-size: 12px; margin-bottom: 16px; }
+  h2 { font: 600 11px "JetBrains Mono", monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--ui-mute); margin: 20px 0 8px; }
+  .sw { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+  .opt { border: 1px solid var(--ui-line); background: transparent; color: var(--ui-ink); border-radius: 8px; padding: 7px 9px; text-align: left; cursor: pointer; font: inherit; font-size: 12.5px; }
+  .opt:hover { border-color: #554a42; }
+  .opt.on { border-color: var(--ui-acc); background: #2a1a15; }
+  .pal { display: flex; gap: 3px; margin-top: 5px; }
+  .pal i { width: 14px; height: 14px; border-radius: 4px; display: block; }
+  .list { display: flex; flex-direction: column; gap: 5px; }
+  .list .opt b { font-size: 15px; display: block; }
+  input[type=text], textarea { width: 100%; background: #0f0d0c; color: var(--ui-ink); border: 1px solid var(--ui-line); border-radius: 8px; padding: 8px; font: 12.5px "JetBrains Mono", monospace; }
+  input[type=range] { width: 100%; accent-color: var(--ui-acc); }
+  .seg { display: flex; border: 1px solid var(--ui-line); border-radius: 8px; overflow: hidden; }
+  .seg button { flex: 1; background: transparent; color: var(--ui-mute); border: 0; padding: 7px; cursor: pointer; font: inherit; font-size: 12.5px; }
+  .seg button.on { background: var(--ui-acc); color: #fff; }
+  .btn { background: var(--ui-acc); color: #fff; border: 0; border-radius: 8px; padding: 9px 12px; font-weight: 700; cursor: pointer; font: inherit; font-weight: 700; }
+  .btn.ghost { background: transparent; border: 1px solid var(--ui-line); color: var(--ui-ink); }
+  .bar { display: flex; gap: 8px; align-items: center; margin-bottom: 14px; flex-wrap: wrap; }
+  .bar .sp { flex: 1; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--tile, 380px), 1fr)); gap: 16px; }
+  .cell { cursor: pointer; }
+  .cell .thumb { position: relative; width: 100%; overflow: hidden; border-radius: 10px; background: #000; }
+  .cell .thumb > div { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+  .cell .meta { display: flex; justify-content: space-between; margin-top: 6px; font-size: 12.5px; color: var(--ui-mute); }
+  .cell .meta b { color: var(--ui-ink); font-weight: 600; }
+  .cell:hover .thumb { outline: 2px solid var(--ui-acc); }
+  .group { font: 800 16px "Bricolage Grotesque", sans-serif; margin: 22px 0 10px; }
+  .modal { position: fixed; inset: 0; background: rgb(0 0 0 / .8); display: none; z-index: 10; padding: 24px; }
+  .modal.open { display: grid; grid-template-columns: 1fr 380px; gap: 18px; }
+  .modal .big { position: relative; overflow: hidden; border-radius: 12px; align-self: start; background: #000; }
+  .modal .big > div { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+  .modal .side { background: var(--ui-panel); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; }
+  .modal textarea { flex: 1; min-height: 260px; }
+  .hint { color: var(--ui-mute); font-size: 12px; }
+  .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--ui-acc); color: #fff; padding: 10px 16px; border-radius: 99px; font-weight: 700; opacity: 0; transition: .25s; pointer-events: none; z-index: 20; }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <h1><span id="logo"></span>Tafsut Motion</h1>
+    <div class="tag">Your motion-graphics style. Pick, don't invent: click options until it feels like <i>you</i>.</div>
+
+    <h2>Colour</h2><div class="sw" id="palettes"></div>
+    <h2>Fonts</h2><div class="list" id="fonts"></div>
+    <h2>Card</h2><div class="sw" id="cards"></div>
+    <h2>Background</h2><div class="sw" id="bgs"></div>
+    <h2>Corner radius <span id="rv"></span></h2><input type="range" id="radius" min="0" max="64" step="2">
+    <h2>Signature (corner mark)</h2><input type="text" id="mark" placeholder="@yourname">
+    <label class="hint" style="display:flex;gap:6px;margin-top:8px"><input type="checkbox" id="motif"> Show the ⵣ yaz next to it</label>
+
+    <h2>Preview as</h2>
+    <div class="seg" id="layout"><button data-v="full">Full</button><button data-v="split">With face</button></div>
+    <div class="seg" id="format" style="margin-top:6px"><button data-v="landscape">16:9 YouTube</button><button data-v="vertical">9:16 Shorts</button></div>
+
+    <h2>Save</h2>
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <button class="btn" id="export">Download style.json</button>
+      <button class="btn ghost" id="copy">Copy style JSON</button>
+      <button class="btn ghost" id="reset">Reset to Tafsut default</button>
+    </div>
+    <p class="hint">Put the downloaded <b>style.json</b> in the motion-studio folder. The renderer uses it for every video.</p>
+  </aside>
+  <main>
+    <div class="bar">
+      <div class="seg" id="mode" style="width:280px"><button data-v="library">Library</button><button data-v="explore">Explore styles</button></div>
+      <span class="sp"></span>
+      <span class="hint" id="count"></span>
+      <button class="btn ghost" id="shuffle" style="display:none">↻ 12 new ideas</button>
+    </div>
+    <div id="view"></div>
+  </main>
+</div>
+<div class="modal" id="modal">
+  <div class="big" id="big"></div>
+  <div class="side">
+    <div style="display:flex;justify-content:space-between;align-items:center"><b id="mname" style="font-size:18px"></b><button class="btn ghost" id="close">Close ✕</button></div>
+    <input type="range" id="scrub" min="0" max="1000" value="0">
+    <div class="hint">Edit the props (JSON). This is exactly what goes in an edit plan.</div>
+    <textarea id="props" spellcheck="false"></textarea>
+    <button class="btn" id="apply">Apply</button>
+    <button class="btn ghost" id="copycue">Copy as edit-plan cue</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="engine/style.js"></script>
+<script src="engine/mg.js"></script>
+<script src="engine/templates.js"></script>
+<script>
+const S = MGStyle;
+const $ = (s) => document.querySelector(s);
+const KEY = "tafsut-style-v1";
+let style = Object.assign({}, S.defaultStyle, JSON.parse(localStorage.getItem(KEY) || "{}"));
+let ui = { layout: "full", format: "landscape", mode: "library" };
+let players = [];
+let exploreStyles = [];
+let exploreTpl = "stat";
+
+$("#logo").innerHTML = S.yaz("#e8553a");
+function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 1600); }
+function save() { localStorage.setItem(KEY, JSON.stringify(style)); }
+
+function buildControls() {
+  $("#palettes").innerHTML = Object.entries(S.palettes).map(([k, p]) =>
+    `<button class="opt" data-k="palette" data-v="${k}">${p.name}<span class="pal">${[p.bg, p.card, p.a1, p.a2, p.a3, p.ink].map(c => `<i style="background:${c};outline:1px solid #ffffff22"></i>`).join("")}</span></button>`).join("");
+  Object.keys(S.fonts).forEach(S.loadFonts);
+  $("#fonts").innerHTML = Object.entries(S.fonts).map(([k, f]) =>
+    `<button class="opt" data-k="fonts" data-v="${k}"><b style="font-family:'${f.display}';font-weight:${f.weight};${f.upper ? "text-transform:uppercase;" : ""}letter-spacing:${f.track}">Make money editing</b><span style="font-family:'${f.body}';color:var(--ui-mute)">${f.name}</span></button>`).join("");
+  $("#cards").innerHTML = Object.entries(S.cards).map(([k, n]) => `<button class="opt" data-k="card" data-v="${k}">${n}</button>`).join("");
+  $("#bgs").innerHTML = Object.entries(S.bgs).map(([k, n]) => `<button class="opt" data-k="bg" data-v="${k}">${n}</button>`).join("");
+  document.querySelectorAll("aside .opt[data-k]").forEach(b => b.onclick = () => { style[b.dataset.k] = b.dataset.v; save(); sync(); render(); });
+  $("#radius").oninput = (e) => { style.radius = +e.target.value; save(); sync(); render(); };
+  $("#mark").oninput = (e) => { style.mark = e.target.value; save(); render(); };
+  $("#motif").onchange = (e) => { style.motif = e.target.checked; save(); render(); };
+  for (const id of ["layout", "format", "mode"]) document.querySelectorAll(`#${id} button`).forEach(b => b.onclick = () => { ui[id] = b.dataset.v; sync(); render(); });
+  $("#export").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(style, null, 2)], { type: "application/json" })); a.download = "style.json"; a.click(); };
+  $("#copy").onclick = () => { navigator.clipboard.writeText(JSON.stringify(style, null, 2)); toast("Style copied"); };
+  $("#reset").onclick = () => { style = Object.assign({}, S.defaultStyle); save(); sync(); render(); };
+  $("#shuffle").onclick = () => { exploreStyles = randomStyles(12); render(); };
+}
+function sync() {
+  document.querySelectorAll("aside .opt[data-k]").forEach(b => b.classList.toggle("on", String(style[b.dataset.k]) === b.dataset.v));
+  $("#radius").value = style.radius; $("#rv").textContent = style.radius + "px";
+  $("#mark").value = style.mark || ""; $("#motif").checked = !!style.motif;
+  for (const id of ["layout", "format", "mode"]) document.querySelectorAll(`#${id} button`).forEach(b => b.classList.toggle("on", ui[id] === b.dataset.v));
+  $("#shuffle").style.display = ui.mode === "explore" ? "" : "none";
+}
+
+function thumb(host, spec, width) {
+  const p = MG.mount(host.firstChild, spec);
+  const sc = width / p.width;
+  host.style.height = p.height * sc + "px";
+  host.firstChild.style.transform = `scale(${sc})`;
+  return p;
+}
+function cellFor(spec, label, sub, onclick) {
+  const cell = document.createElement("div"); cell.className = "cell";
+  cell.innerHTML = `<div class="thumb"><div></div></div><div class="meta"><b>${label}</b><span>${sub}</span></div>`;
+  cell.onclick = onclick;
+  return cell;
+}
+const pick = (o) => { const k = Object.keys(o); return k[Math.floor(Math.random() * k.length)]; };
+function randomStyles(n) {
+  return Array.from({ length: n }, () => ({ palette: pick(S.palettes), fonts: pick(S.fonts), card: pick(S.cards), bg: pick(S.bgs), radius: [0, 12, 20, 28, 40][Math.floor(Math.random() * 5)], motif: Math.random() > .5, mark: style.mark }));
+}
+
+function render() {
+  players = [];
+  const view = $("#view"); view.innerHTML = "";
+  const vertical = ui.format === "vertical";
+  document.documentElement.style.setProperty("--tile", vertical ? "220px" : "380px");
+  if (ui.mode === "library") {
+    const groups = {};
+    Object.values(MG.templates).forEach(t => (groups[t.group] = groups[t.group] || []).push(t));
+    $("#count").textContent = Object.keys(MG.templates).length + " templates · click one to edit it";
+    for (const [g, list] of Object.entries(groups)) {
+      const h = document.createElement("div"); h.className = "group"; h.textContent = g; view.appendChild(h);
+      const grid = document.createElement("div"); grid.className = "grid"; view.appendChild(grid);
+      list.forEach(t => {
+        const lay = t.layouts.includes(ui.layout) ? ui.layout : t.layouts[0];
+        const spec = { template: t.name, layout: lay, format: ui.format, style };
+        const cell = cellFor(spec, t.name, t.duration + "s", () => openModal(t.name));
+        grid.appendChild(cell);
+        players.push({ cell, spec });
+      });
+    }
+  } else {
+    if (!exploreStyles.length) exploreStyles = randomStyles(12);
+    $("#count").textContent = "Ideation is cheap, selection is yours. Click a style to adopt it.";
+    const pickRow = document.createElement("div"); pickRow.className = "bar";
+    pickRow.innerHTML = `<span class="hint">Template:</span><select id="etpl" style="background:#0f0d0c;color:#fff;border:1px solid #2c2622;border-radius:8px;padding:6px">${Object.keys(MG.templates).filter(k => !MG.templates[k].layouts.includes("overlay")).map(k => `<option ${k === exploreTpl ? "selected" : ""}>${k}</option>`).join("")}</select>`;
+    view.appendChild(pickRow);
+    pickRow.querySelector("select").onchange = (e) => { exploreTpl = e.target.value; render(); };
+    const grid = document.createElement("div"); grid.className = "grid"; view.appendChild(grid);
+    exploreStyles.forEach(st => {
+      const spec = { template: exploreTpl, layout: ui.layout, format: ui.format, style: st };
+      const cell = cellFor(spec, S.palettes[st.palette].name, `${S.fonts[st.fonts].name} · ${S.cards[st.card]} · ${S.bgs[st.bg]}`, () => { style = Object.assign({}, st); save(); sync(); toast("Style adopted"); ui.mode = "library"; sync(); render(); });
+      grid.appendChild(cell);
+      players.push({ cell, spec });
+    });
+  }
+  requestAnimationFrame(() => players.forEach(pl => {
+    const host = pl.cell.querySelector(".thumb");
+    pl.p = thumb(host, pl.spec, host.clientWidth);
+  }));
+}
+
+// one clock drives every thumbnail
+const t0 = performance.now();
+function tick() {
+  const t = (performance.now() - t0) / 1000;
+  for (const pl of players) if (pl.p) pl.p.seek(t % (pl.p.duration + 0.8));
+  if (modal.p && !modal.scrubbing) { const D = modal.p.duration; const tt = ((performance.now() - modal.t0) / 1000) % (D + 0.8); modal.p.seek(tt); $("#scrub").value = Math.min(1000, tt / D * 1000); }
+  requestAnimationFrame(tick);
+}
+
+const modal = { p: null, name: null, t0: 0, scrubbing: false };
+function openModal(name) {
+  modal.name = name; $("#mname").textContent = name;
+  const t = MG.templates[name];
+  $("#props").value = JSON.stringify(t.sample, null, 2);
+  $("#modal").classList.add("open");
+  mountModal();
+}
+function mountModal() {
+  let props; try { props = JSON.parse($("#props").value); } catch (e) { toast("JSON error: " + e.message); return; }
+  const t = MG.templates[modal.name];
+  const lay = t.layouts.includes(ui.layout) ? ui.layout : t.layouts[0];
+  const big = $("#big"); big.innerHTML = "<div></div>";
+  const w = Math.min(big.parentElement.clientWidth - 420, ui.format === "vertical" ? 520 : 1400);
+  big.style.width = w + "px";
+  modal.p = thumb(big, { template: modal.name, props, layout: lay, format: ui.format, style }, w);
+  modal.t0 = performance.now();
+}
+$("#apply").onclick = mountModal;
+$("#close").onclick = () => { $("#modal").classList.remove("open"); modal.p = null; };
+$("#scrub").oninput = (e) => { modal.scrubbing = true; modal.p && modal.p.seek(e.target.value / 1000 * modal.p.duration); };
+$("#scrub").onchange = () => { modal.scrubbing = false; modal.t0 = performance.now() - ($("#scrub").value / 1000 * modal.p.duration) * 1000; };
+$("#copycue").onclick = () => {
+  const t = MG.templates[modal.name];
+  const cue = { at: 0, template: modal.name, layout: t.layouts.includes(ui.layout) ? ui.layout : t.layouts[0], props: JSON.parse($("#props").value) };
+  navigator.clipboard.writeText(JSON.stringify(cue, null, 2)); toast("Cue copied");
+};
+
+buildControls(); sync(); render(); tick();
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "tafsut-motion",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "stills": "node tools/render.mjs stills",
+    "render-plan": "node tools/render.mjs plan"
+  },
+  "dependencies": {
+    "playwright": "^1.49.0"
+  }
+}

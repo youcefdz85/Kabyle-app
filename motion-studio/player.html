@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tafsut Motion — player</title>
+<link rel="stylesheet" href="engine/mg.css">
+<style>html,body{margin:0;background:transparent;overflow:hidden}</style>
+</head>
+<body>
+<div id="host"></div>
+<script src="engine/style.js"></script>
+<script src="engine/mg.js"></script>
+<script src="engine/templates.js"></script>
+<script>
+  // Used by tools/render.mjs:  await page.evaluate(s => __mount(s), spec); then __seek(t) per frame.
+  window.__mount = async function (spec) {
+    window.__api = MG.mount(document.getElementById("host"), spec);
+    await document.fonts.ready;
+    const a = window.__api;
+    return { duration: a.duration, layout: a.layout, format: a.format, slot: a.slot, width: a.width, height: a.height, fade: MG.FADE };
+  };
+  window.__seek = (t) => window.__api.seek(t);
+  window.__templates = () => Object.values(MG.templates).map(t => ({ name: t.name, group: t.group, duration: t.duration, layouts: t.layouts, sample: t.sample }));
+  // Open player.html#{"template":"stat"} in a browser to preview one graphic.
+  if (location.hash.length > 2) {
+    const spec = JSON.parse(decodeURIComponent(location.hash.slice(1)));
+    window.__mount(spec).then(() => { const t0 = performance.now(); const loop = () => { const D = window.__api.duration; window.__seek(((performance.now() - t0) / 1000) % (D + .6)); requestAnimationFrame(loop); }; loop(); });
+  }
+</script>
+</body>
+</html>

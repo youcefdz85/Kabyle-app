@@ -1,0 +1,9 @@
+{
+  "palette": "tafsut",
+  "fonts": "tafsut",
+  "card": "motif",
+  "bg": "grain",
+  "radius": 28,
+  "motif": true,
+  "mark": "@yourname"
+}
