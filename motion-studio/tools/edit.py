@@ -83,7 +83,7 @@ def cmd_analyze(path, model="small"):
         blocks.append({"start": a, "end": b, "text": " ".join(w[0] for w in words), "words": words})
     res = {"source": os.path.abspath(path), "duration": dur, "probe": probe(path), "language": tr and tr["language"], "blocks": blocks}
     out = re.sub(r"\.[^.]+$", "", path) + ".analysis.json"
-    json.dump(res, open(out, "w"), indent=1, ensure_ascii=False)
+    json.dump(res, open(out, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     print(f"{len(blocks)} speech blocks, {dur:.1f}s source, {time.time()-t0:.1f}s -> {out}")
     return out
 
@@ -94,7 +94,7 @@ def norm(t):
 
 
 def cmd_autoplan(analysis_path, fmt="landscape"):
-    a = json.load(open(analysis_path))
+    a = json.load(open(analysis_path, encoding="utf-8"))
     blocks = a["blocks"]
     keep, dropped = [], []
     for i, b in enumerate(blocks):
@@ -130,7 +130,7 @@ def cmd_autoplan(analysis_path, fmt="landscape"):
         "_timeline": timeline(ranges, a["blocks"]),
     }
     out = analysis_path.replace(".analysis.json", ".plan.json")
-    json.dump(plan, open(out, "w"), indent=1, ensure_ascii=False)
+    json.dump(plan, open(out, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     kept = sum(e - s for s, e in ranges)
     print(f"kept {kept:.1f}s of {a['duration']:.1f}s, dropped {len(dropped)} blocks -> {out}")
     return out
@@ -160,7 +160,7 @@ def timeline(ranges, blocks):
 # ------------------------------------------------------------------ compose
 def cmd_compose(plan_path, out=None, crf=18):
     t0 = time.time()
-    plan = json.load(open(plan_path))
+    plan = json.load(open(plan_path, encoding="utf-8"))
     fmt = plan.get("format", "landscape")
     G = GEOM[fmt]
     W, H = G["W"], G["H"]
@@ -190,7 +190,7 @@ def cmd_compose(plan_path, out=None, crf=18):
         ana_path = base + ".analysis.json"
         if os.path.exists(ana_path):
             words = []
-            for b in json.load(open(ana_path))["blocks"]:
+            for b in json.load(open(ana_path, encoding="utf-8"))["blocks"]:
                 for w, s, e in b["words"]:
                     if any(rs <= (s + e) / 2 <= re_ for rs, re_ in ranges):
                         words.append([w, round(to_output_time(ranges, s), 2), round(to_output_time(ranges, e), 2)])
@@ -204,10 +204,10 @@ def cmd_compose(plan_path, out=None, crf=18):
     gfx_dir = os.path.join(work, "gfx")
     if cues:
         gplan = os.path.join(work, "gfx-plan.json")
-        json.dump({"format": fmt, "cues": cues, **({"style": plan["style"]} if "style" in plan else {})}, open(gplan, "w"))
+        json.dump({"format": fmt, "cues": cues, **({"style": plan["style"]} if "style" in plan else {})}, open(gplan, "w", encoding="utf-8"))
         print(f"2/3 rendering {len(cues)} graphics ...")
         subprocess.run(["node", os.path.join(ROOT, "tools", "render.mjs"), "plan", gplan, "--out", gfx_dir, "--jobs", str(plan.get("jobs", 3))], check=True)
-        meta = json.load(open(os.path.join(gfx_dir, "gfx.json")))["cues"]
+        meta = json.load(open(os.path.join(gfx_dir, "gfx.json"), encoding="utf-8"))["cues"]
     else:
         meta = []
 
