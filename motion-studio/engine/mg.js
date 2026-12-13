@@ -77,7 +77,9 @@
         const root = ctx.h(sel);
         const words = [], marks = [], strikes = [];
         const re = /(\*[^*]+\*|~[^~]+~|_[^_]+_|\S+)/g;
-        const parts = String(text).match(re) || [];
+        const src = String(text);
+        const ms = [...src.matchAll(re)];
+        const parts = ms.map((m) => m[0]);
         parts.forEach((part, i) => {
           let kind = null, inner = part;
           if (/^\*.*\*$/.test(part)) { kind = "hl"; inner = part.slice(1, -1); }
@@ -99,7 +101,8 @@
             const line = ctx.h("span", { style: { position: "absolute", left: "-2%", top: "52%", height: ".09em", background: "var(--a1)", borderRadius: "9px", width: "0%" } });
             holder.appendChild(line); holder._line = line;
           }
-          if (i < parts.length - 1) root.appendChild(document.createTextNode(" "));
+          // keep a space only where the original text had one ("*word*:" stays glued)
+          if (i < parts.length - 1 && /\s/.test(src.slice(ms[i].index + part.length, ms[i + 1].index))) root.appendChild(document.createTextNode(" "));
         });
         root._words = words; root._marks = marks; root._strikes = strikes;
         return root;
